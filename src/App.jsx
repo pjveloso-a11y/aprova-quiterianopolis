@@ -17,7 +17,9 @@ import {
   Calendar,
   MapPin,
   Users,
-  Search
+  Search,
+  Download,
+  X
 } from 'lucide-react';
 
 // ================= DADOS OFICIAIS DO EDITAL Nº 001/2026 =================
@@ -336,6 +338,50 @@ export default function App() {
   const [buscaVaga, setBuscaVaga] = useState('');
   const [filtroNivel, setFiltroNivel] = useState('Todos');
 
+  // Controle de instalação do App (PWA)
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [mostrarGuiaIOS, setMostrarGuiaIOS] = useState(false);
+  const [appInstalado, setAppInstalado] = useState(false);
+
+  useEffect(() => {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      setAppInstalado(true);
+      return;
+    }
+
+    const handleBeforeInstallPrompt = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+
+    const handleAppInstalled = () => {
+      setAppInstalado(true);
+      setDeferredPrompt(null);
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  const handleInstalarApp = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        setAppInstalado(true);
+      }
+      setDeferredPrompt(null);
+    } else {
+      setMostrarGuiaIOS(true);
+    }
+  };
+
   // Cargo selecionado para o Edital Verticalizado
   const [cargoId, setCargoId] = useState(() => {
     return localStorage.getItem('aprova_qt_cargo_id') || 'assistente-controle-interno';
@@ -474,7 +520,7 @@ export default function App() {
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-sky-50 to-emerald-50 text-slate-800 font-sans">
       {/* CABEÇALHO VIBRANTE */}
       <header className="sticky top-0 z-40 bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-500 text-white shadow-lg">
-        <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+        <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3.5">
             <img
               src="/logo.png"
@@ -514,6 +560,17 @@ export default function App() {
               <span className="text-blue-100">Edital:</span>
               <span className="font-bold text-white">{progressoEdital}%</span>
             </div>
+            {!appInstalado && (
+              <button
+                onClick={handleInstalarApp}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold shadow-md transition-all hover:scale-105"
+                title="Instalar aplicativo na tela inicial"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Instalar App</span>
+                <span className="sm:hidden">App</span>
+              </button>
+            )}
             <a
               href={INFO_EDITAL.siteBanca}
               target="_blank"
@@ -528,8 +585,8 @@ export default function App() {
       </header>
 
       {/* MENU DE NAVEGAÇÃO COLORIDO */}
-      <div className="max-w-6xl mx-auto px-4 pt-6">
-        <nav className="flex flex-wrap gap-2 bg-white/90 backdrop-blur p-2 rounded-2xl border border-indigo-100 shadow-md">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 pt-6">
+        <nav className="flex flex-wrap lg:flex-nowrap lg:justify-between gap-2 bg-white/90 backdrop-blur p-2 rounded-2xl border border-indigo-100 shadow-md overflow-x-auto">
           {navAbas.map((item) => {
             const Icon = item.icon;
             const selecionado = aba === item.id;
@@ -537,7 +594,7 @@ export default function App() {
               <button
                 key={item.id}
                 onClick={() => setAba(item.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                className={`flex-1 flex items-center justify-center whitespace-nowrap gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   selecionado
                     ? `bg-gradient-to-r ${item.ativoCls} text-white shadow-lg scale-[1.02]`
                     : 'text-slate-600 hover:text-indigo-700 hover:bg-indigo-50'
@@ -551,7 +608,7 @@ export default function App() {
         </nav>
       </div>
 
-      <main className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+      <main className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
         {/* ABA 1: EDITAL, DATAS E VAGAS OFICIAIS */}
         {aba === 'guia' && (
           <div className="space-y-8">
@@ -1056,8 +1113,47 @@ export default function App() {
         )}
       </main>
 
+      {/* MODAL DE INSTRUÇÕES DE INSTALAÇÃO (iPhone / Navegadores sem prompt automático) */}
+      {mostrarGuiaIOS && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-extrabold text-slate-800 text-base flex items-center gap-2">
+                <Download className="w-5 h-5 text-emerald-500" />
+                Instalar Aprova Quiterianópolis
+              </h3>
+              <button
+                onClick={() => setMostrarGuiaIOS(false)}
+                className="p-1 rounded-full hover:bg-slate-100 text-slate-500"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Para adicionar o site como um aplicativo na tela inicial do seu celular:
+            </p>
+            <div className="space-y-3 text-xs text-slate-700">
+              <div className="p-3 rounded-xl bg-blue-50 border border-blue-100">
+                <p className="font-bold text-blue-800 mb-1">No iPhone (Safari):</p>
+                <p>Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima) e escolha <strong>"Adicionar à Tela de Início"</strong>.</p>
+              </div>
+              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                <p className="font-bold text-emerald-800 mb-1">No Android (Chrome):</p>
+                <p>Toque nos <strong>três pontinhos</strong> no canto superior direito e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</p>
+              </div>
+            </div>
+            <button
+              onClick={() => setMostrarGuiaIOS(false)}
+              className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition"
+            >
+              Entendi
+            </button>
+          </div>
+        </div>
+      )}
+
       <footer className="mt-12 bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-500 text-white">
-        <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+        <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
           <span>
             <strong className="text-amber-300">Aprova Quiterianópolis</strong> • Edital nº 001/2026
           </span>
