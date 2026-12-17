@@ -171,6 +171,60 @@ const FLASHCARDS = [
     disciplina: 'Edital 001/2026',
     frente: 'Quais os valores das taxas de inscrição?',
     verso: 'Fundamental: R$ 100,00 | Médio: R$ 120,00 | Superior: R$ 150,00 (pagamento até 11/01/2027).'
+  },
+  {
+    id: 4,
+    disciplina: 'Edital 001/2026',
+    frente: 'Qual é o mínimo de acertos exigido para ser aprovado na Prova Objetiva?',
+    verso: '60% de acertos no caderno de provas, ou seja, pelo menos 18 das 30 questões.'
+  },
+  {
+    id: 5,
+    disciplina: 'Edital 001/2026',
+    frente: 'Quando acontece a entrega dos Títulos (2ª Etapa) e para quem é?',
+    verso: 'Nos dias 22 e 23 de março de 2027, somente para cargos de Nível Superior (máximo de 4,00 pontos).'
+  },
+  {
+    id: 6,
+    disciplina: 'Edital 001/2026',
+    frente: 'Quando sai o Resultado Final Classificatório do concurso?',
+    verso: 'Em 14 de abril de 2027, junto com o resultado oficial da Prova de Títulos.'
+  },
+  {
+    id: 7,
+    disciplina: 'Conhecimentos Gerais',
+    frente: 'Em qual região do Ceará fica localizado o município de Quiterianópolis?',
+    verso: 'Na região dos Sertões dos Inhamuns, no sudoeste cearense, fazendo divisa com o Estado do Piauí.'
+  },
+  {
+    id: 8,
+    disciplina: 'Língua Portuguesa',
+    frente: 'Ocorre crase antes de verbo?',
+    verso: 'Não! Antes de verbos (ex: "a estudar", "a partir", "a fazer") nunca se usa o acento indicativo de crase.'
+  },
+  {
+    id: 9,
+    disciplina: 'Língua Portuguesa',
+    frente: 'Qual é a diferença entre "há" (com H) e "a" (sem H) indicando tempo?',
+    verso: '"Há" indica tempo passado (ex: há 2 anos). "A" indica tempo futuro ou distância (ex: daqui a 2 anos).'
+  },
+  {
+    id: 10,
+    disciplina: 'Saúde Pública (SUS)',
+    frente: 'Quais são os 3 princípios doutrinários do SUS (Lei nº 8.080/90)?',
+    verso: 'Universalidade, Integralidade e Equidade (macete: U-I-E).'
+  },
+  {
+    id: 11,
+    disciplina: 'Educação (LDB)',
+    frente: 'Qual lei federal estabelece as Diretrizes e Bases da Educação Nacional (LDB)?',
+    verso: 'A Lei nº 9.394, de 20 de dezembro de 1996.'
+  },
+  {
+    id: 12,
+    disciplina: 'Administração Pública',
+    frente: 'Quais são os 5 princípios expressos da Administração Pública (art. 37 da CF/88)?',
+    verso: 'Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência (macete: LIMPE).'
   }
 ];
 
