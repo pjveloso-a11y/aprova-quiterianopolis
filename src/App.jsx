@@ -1257,7 +1257,8 @@ export default function App() {
               Este projeto é gratuito para ajudar nos estudos da nossa região. Se ele está sendo útil para você, qualquer contribuição via Pix ajuda a manter tudo no ar!
             </p>
 
-            <{PIX_INFO.qrCode && (
+            
+              {PIX_INFO.qrCode && (
            <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-50 border border-slate-200">
              <img
                src={PIX_INFO.qrCode}
@@ -1272,7 +1273,7 @@ export default function App() {
              </span>
            </div>
          )}
-              div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+         <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
               <div className="flex justify-between gap-2">
                 <span className="text-slate-500 font-semibold">Tipo:</span>
                 <span className="text-slate-800 font-bold">{PIX_INFO.tipo}</span>
