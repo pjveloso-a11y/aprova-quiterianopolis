@@ -22,10 +22,10 @@ import {
   X
 } from 'lucide-react';
 
-// ================= DADOS OFICIAIS DO EDITAL Nº 001/2026 =================
+// ================= DADOS OFICIAIS DO EDITAL Nº 001/2026 - RETIFICADO (ADITIVO Nº 01/2026) =================
 
 const INFO_EDITAL = {
-  titulo: 'Concurso Público nº 001/2026',
+  titulo: 'Concurso Público nº 001/2026 - Retificado',
   orgao: 'Prefeitura Municipal de Quiterianópolis - CE',
   banca: 'Universidade Patativa do Assaré (UPA)',
   siteBanca: 'https://www.universidadepatativa.com.br',
@@ -64,38 +64,38 @@ const CRONOGRAMA_EDITAL = [
 ];
 
 const VAGAS_EDITAL = [
-  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Fonoaudiólogo', vagas: 0, cr: 1, ch: '30h', salario: 'R$ 5.000,00' },
-  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Terapeuta Ocupacional', vagas: 0, cr: 1, ch: '30h', salario: 'R$ 5.000,00' },
-  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Psicólogo', vagas: 0, cr: 1, ch: '30h', salario: 'R$ 3.242,00' },
-  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Médico Veterinário', vagas: 0, cr: 1, ch: '30h', salario: 'R$ 3.242,00' },
-  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Assistente Social', vagas: 0, cr: 1, ch: '30h', salario: 'R$ 2.760,99' },
-  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Farmacêutico', vagas: 0, cr: 1, ch: '30h', salario: 'R$ 3.242,00' },
-  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Educador Físico', vagas: 0, cr: 2, ch: '20h', salario: 'R$ 2.431,50' },
-  { quadro: 'B', area: 'Saúde (Santa Maria e Baixio)', nivel: 'Superior', cargo: 'Odontólogo', vagas: 1, cr: 1, ch: '40h', salario: 'R$ 6.152,15' },
+  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Fonoaudiólogo', vagas: 1, cr: 1, ch: '30h', salario: 'R$ 5.000,00' },
+  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Terapeuta Ocupacional', vagas: 1, cr: 1, ch: '30h', salario: 'R$ 5.000,00' },
+  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Psicólogo', vagas: 1, cr: 1, ch: '30h', salario: 'R$ 3.242,00' },
+  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Médico Veterinário', vagas: 1, cr: 0, ch: '30h', salario: 'R$ 3.242,00' },
+  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Assistente Social', vagas: 1, cr: 1, ch: '30h', salario: 'R$ 2.760,99' },
+  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Farmacêutico', vagas: 1, cr: 0, ch: '30h', salario: 'R$ 3.242,00' },
+  { quadro: 'A', area: 'Saúde (Sede)', nivel: 'Superior', cargo: 'Educador Físico', vagas: 2, cr: 2, ch: '20h', salario: 'R$ 2.431,50' },
+  { quadro: 'B', area: 'Saúde (Santa Maria e Baixio)', nivel: 'Superior', cargo: 'Odontólogo', vagas: 2, cr: 1, ch: '40h', salario: 'R$ 6.152,15' },
   { quadro: 'C', area: 'Finanças (Sede)', nivel: 'Médio', cargo: 'Fiscal de Tributos', vagas: 1, cr: 0, ch: '40h', salario: 'R$ 1.621,00' },
-  { quadro: 'D', area: 'Governo', nivel: 'Fundamental', cargo: 'Gari', vagas: 0, cr: 5, ch: '40h', salario: 'R$ 1.621,00' },
-  { quadro: 'D', area: 'Governo', nivel: 'Médio/Técnico', cargo: 'Topógrafo', vagas: 0, cr: 1, ch: '40h', salario: 'R$ 4.010,53' },
+  { quadro: 'D', area: 'Obras e Serviços Públicos', nivel: 'Fundamental', cargo: 'Gari', vagas: 5, cr: 5, ch: '40h', salario: 'R$ 1.621,00' },
+  { quadro: 'D', area: 'Obras e Serviços Públicos', nivel: 'Médio/Técnico', cargo: 'Topógrafo', vagas: 1, cr: 1, ch: '40h', salario: 'R$ 4.010,53' },
   { quadro: 'E', area: 'Gabinete da Prefeita (Sede)', nivel: 'Médio', cargo: 'Assistente de Controle Interno', vagas: 1, cr: 0, ch: '40h', salario: 'R$ 1.621,00' },
-  { quadro: 'F', area: 'Meio Ambiente (Sede)', nivel: 'Médio/Técnico', cargo: 'Técnico Ambiental', vagas: 0, cr: 2, ch: '40h', salario: 'R$ 3.242,00' },
-  { quadro: 'F', area: 'Meio Ambiente (Sede)', nivel: 'Superior', cargo: 'Fiscal Ambiental', vagas: 0, cr: 1, ch: '20h', salario: 'R$ 3.242,00' },
+  { quadro: 'F', area: 'Meio Ambiente (Sede)', nivel: 'Médio/Técnico', cargo: 'Técnico Ambiental', vagas: 2, cr: 0, ch: '40h', salario: 'R$ 3.242,00' },
+  { quadro: 'F', area: 'Meio Ambiente (Sede)', nivel: 'Superior', cargo: 'Fiscal Ambiental', vagas: 1, cr: 0, ch: '20h', salario: 'R$ 3.242,00' },
   { quadro: 'G', area: 'Agricultura (Sede)', nivel: 'Médio/Técnico', cargo: 'Técnico Agrícola', vagas: 1, cr: 0, ch: '40h', salario: 'R$ 1.621,00' },
   { quadro: 'G', area: 'Agricultura (Sede)', nivel: 'Superior', cargo: 'Médico Veterinário', vagas: 1, cr: 0, ch: '30h', salario: 'R$ 3.242,00' },
   { quadro: 'H', area: 'Educação (Sede)', nivel: 'Médio/Técnico', cargo: 'Técnico de Informática', vagas: 2, cr: 0, ch: '20h', salario: 'R$ 1.621,00' },
   { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Prof. Educação Básica I - Polivalente', vagas: 10, cr: 0, ch: '20h', salario: 'R$ 2.821,50' },
   { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Professor de Música', vagas: 1, cr: 0, ch: '20h', salario: 'R$ 2.821,50' },
-  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Professor de Libras', vagas: 0, cr: 1, ch: '40h', salario: 'R$ 5.643,40' },
-  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Psicólogo', vagas: 0, cr: 2, ch: '30h', salario: 'R$ 3.242,00' },
-  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Assistente Social', vagas: 0, cr: 1, ch: '30h', salario: 'R$ 3.242,00' },
-  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Terapeuta Ocupacional', vagas: 0, cr: 1, ch: '30h', salario: 'R$ 5.000,00' },
-  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Fonoaudiólogo', vagas: 0, cr: 1, ch: '30h', salario: 'R$ 5.000,00' },
-  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Nutricionista', vagas: 1, cr: 0, ch: '40h', salario: 'R$ 4.010,93' },
+  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Professor de Libras', vagas: 1, cr: 1, ch: '40h', salario: 'R$ 5.643,40' },
+  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Psicólogo', vagas: 2, cr: 0, ch: '30h', salario: 'R$ 3.242,00' },
+  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Assistente Social', vagas: 1, cr: 1, ch: '30h', salario: 'R$ 3.242,00' },
+  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Terapeuta Ocupacional', vagas: 1, cr: 1, ch: '30h', salario: 'R$ 5.000,00' },
+  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Fonoaudiólogo', vagas: 1, cr: 1, ch: '30h', salario: 'R$ 5.000,00' },
+  { quadro: 'H', area: 'Educação (Sede)', nivel: 'Superior', cargo: 'Nutricionista', vagas: 1, cr: 1, ch: '40h', salario: 'R$ 4.010,93' },
   { quadro: 'I', area: 'Educação (Santa Maria)', nivel: 'Superior', cargo: 'Prof. Português / Matemática / Ciências / Música / Inglês / PEB I', vagas: 7, cr: 0, ch: '20h', salario: 'R$ 2.821,50' },
   { quadro: 'J', area: 'Educação (São Francisco)', nivel: 'Superior', cargo: 'Prof. Português / Matemática / Música / PEB I / Secretário Escolar', vagas: 6, cr: 0, ch: '20h/40h', salario: 'R$ 2.760 a R$ 2.821,50' },
   { quadro: 'K', area: 'Educação (Angical)', nivel: 'Superior', cargo: 'Prof. Português / Matemática / PEB I', vagas: 4, cr: 0, ch: '20h', salario: 'R$ 2.821,50' },
   { quadro: 'L', area: 'Educação (Santa Rita)', nivel: 'Superior', cargo: 'Prof. Português / PEB I / Inglês', vagas: 4, cr: 0, ch: '20h', salario: 'R$ 2.821,50' },
   { quadro: 'M', area: 'Educação (São Pedro)', nivel: 'Superior', cargo: 'Prof. Português / PEB I', vagas: 3, cr: 0, ch: '20h', salario: 'R$ 2.821,50' },
   { quadro: 'N', area: 'Educação (Barra dos Ricardos)', nivel: 'Superior', cargo: 'Prof. Mat. / Ciências / PEB I / Ed. Física / Psicopedagogo', vagas: 5, cr: 0, ch: '20h', salario: 'R$ 2.821,50' },
-  { quadro: 'O', area: 'Educação (Algodões)', nivel: 'Superior', cargo: 'Prof. Mat. / Ciências / PEB I / Ed. Física / Psicopedagogo', vagas: 7, cr: 0, ch: '20h', salario: 'R$ 2.821,50' },
+  { quadro: 'O', area: 'Educação (Algodões)', nivel: 'Superior', cargo: 'Prof. Mat. / Ciências / PEB I / Ed. Física / Psicopedagogo', vagas: 6, cr: 0, ch: '20h', salario: 'R$ 2.821,50' },
   { quadro: 'P', area: 'Educação (Besouro)', nivel: 'Superior', cargo: 'Prof. Mat. / Ciências / PEB I / Psicopedagogo', vagas: 5, cr: 0, ch: '20h', salario: 'R$ 2.821,50' },
   { quadro: 'Q', area: 'Educação (Gavião)', nivel: 'Superior', cargo: 'PEB I / Secretário Escolar', vagas: 3, cr: 0, ch: '20h/40h', salario: 'R$ 2.760 a R$ 2.821,50' },
   { quadro: 'R', area: 'Educação (Pombo)', nivel: 'Superior', cargo: 'PEB I / Psicopedagogo / Secretário Escolar', vagas: 3, cr: 0, ch: '20h/40h', salario: 'R$ 2.760 a R$ 2.821,50' },
@@ -338,7 +338,6 @@ export default function App() {
   const [buscaVaga, setBuscaVaga] = useState('');
   const [filtroNivel, setFiltroNivel] = useState('Todos');
 
-  // Força largura 100% no html, body e #root via JS para eliminar qualquer CSS antigo do Vite
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
@@ -364,7 +363,6 @@ export default function App() {
     }
   }, []);
 
-  // Controle de instalação do App (PWA)
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [mostrarGuiaIOS, setMostrarGuiaIOS] = useState(false);
   const [appInstalado, setAppInstalado] = useState(false);
@@ -408,7 +406,6 @@ export default function App() {
     }
   };
 
-  // Cargo selecionado para o Edital Verticalizado
   const [cargoId, setCargoId] = useState(() => {
     return localStorage.getItem('aprova_qt_cargo_id') || 'assistente-controle-interno';
   });
@@ -460,7 +457,6 @@ export default function App() {
     return total > 0 ? Math.round((concluidos / total) * 100) : 0;
   }, [disciplinasDoCargo, checks, cargoAtual.id]);
 
-  // Simulado
   const [respostas, setRespostas] = useState(() => {
     const salvo = localStorage.getItem('aprova_qt_respostas');
     return salvo ? JSON.parse(salvo) : {};
@@ -477,11 +473,9 @@ export default function App() {
     return { respondidas, acertos, taxa };
   }, [respostas]);
 
-  // Flashcards
   const [indiceCard, setIndiceCard] = useState(0);
   const [virado, setVirado] = useState(false);
 
-  // Pomodoro
   const [segundos, setSegundos] = useState(50 * 60);
   const [ativo, setAtivo] = useState(false);
   const [modoPausa, setModoPausa] = useState(false);
@@ -502,7 +496,6 @@ export default function App() {
     return `${min}:${seg}`;
   };
 
-  // Filtro de vagas
   const vagasFiltradas = useMemo(() => {
     return VAGAS_EDITAL.filter((v) => {
       const matchNivel = filtroNivel === 'Todos' || v.nivel.includes(filtroNivel);
@@ -539,10 +532,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full bg-slate-50 text-slate-800 font-sans flex flex-col">
-      {/* CABEÇALHO 100% TELA CHEIA E ALINHADO EM UMA ÚNICA LINHA */}
       <header className="sticky top-0 z-40 w-full bg-gradient-to-r from-indigo-800 via-blue-700 to-teal-600 text-white shadow-md">
         <div className="w-full px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
-          {/* Logo + Título sem quebra de linha */}
           <div className="flex items-center gap-3 min-w-0 shrink-0">
             <img
               src="/logo.png"
@@ -560,12 +551,11 @@ export default function App() {
                 Aprova <span className="text-amber-300">Quiterianópolis</span>
               </h1>
               <p className="text-[11px] font-medium text-blue-100 mt-0.5 whitespace-nowrap">
-                Edital nº 001/2026 • Banca UPA
+                Edital nº 001/2026 - Retificado (Aditivo nº 01/2026) • Banca UPA
               </p>
             </div>
           </div>
 
-          {/* Indicadores e Botões à direita sem quebrar */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs whitespace-nowrap">
               <Calendar className="w-3.5 h-3.5 text-amber-300" />
@@ -600,7 +590,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* BARRA DE NAVEGAÇÃO INTEGRADA EM LINHA ÚNICA (NUNCA CORTA) */}
         <div className="w-full bg-white border-b border-slate-200 shadow-sm">
           <div className="w-full px-4 sm:px-6 lg:px-10">
             <nav className="flex items-center gap-1.5 py-2 overflow-x-auto no-scrollbar">
@@ -627,12 +616,9 @@ export default function App() {
         </div>
       </header>
 
-      {/* CONTEÚDO PRINCIPAL 100% LARGURA DO MONITOR */}
       <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-6 space-y-6">
-        {/* ABA 1: EDITAL, DATAS E VAGAS OFICIAIS */}
         {aba === 'guia' && (
           <div className="space-y-6">
-            {/* CARDS DE DESTAQUE EM 4 COLUNAS AMPLAS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
                 <div>
@@ -687,7 +673,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* LAYOUT DE 2 COLUNAS NO PC: CRONOGRAMA + PROVA DE TÍTULOS */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
               <div className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 <div className="px-5 py-4 bg-gradient-to-r from-indigo-700 to-blue-600 text-white flex items-center gap-2">
@@ -745,12 +730,11 @@ export default function App() {
               </div>
             </div>
 
-            {/* TABELA DE VAGAS 100% LARGURA */}
             <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
               <div className="px-5 py-4 bg-gradient-to-r from-teal-700 to-emerald-600 text-white flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <Users className="w-5 h-5 text-amber-200" />
-                  <h2 className="font-bold text-sm sm:text-base">Vagas por Secretaria e Lotação (Quadros A a S)</h2>
+                  <h2 className="font-bold text-sm sm:text-base">Vagas por Secretaria e Lotação (Quadros A a S • Retificado)</h2>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="relative">
@@ -823,7 +807,6 @@ export default function App() {
           </div>
         )}
 
-        {/* ABA 2: EDITAL VERTICALIZADO POR CARGO */}
         {aba === 'edital' && (
           <div className="space-y-6">
             <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -913,7 +896,6 @@ export default function App() {
           </div>
         )}
 
-        {/* ABA 3: SIMULADO */}
         {aba === 'simulado' && (
           <div className="space-y-5">
             <div className="bg-gradient-to-r from-violet-700 to-purple-600 text-white rounded-2xl p-4 flex items-center justify-between text-xs sm:text-sm shadow">
@@ -973,7 +955,6 @@ export default function App() {
           </div>
         )}
 
-        {/* ABA 4: LINKS E MATERIAIS POR ÁREA (3 COLUNAS NO PC) */}
         {aba === 'materiais' && (
           <div className="space-y-6">
             <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
@@ -1044,7 +1025,6 @@ export default function App() {
           </div>
         )}
 
-        {/* ABA 5: FLASHCARDS */}
         {aba === 'flashcards' && (
           <div className="max-w-2xl mx-auto py-8 space-y-6">
             <div
@@ -1088,7 +1068,6 @@ export default function App() {
           </div>
         )}
 
-        {/* ABA 6: POMODORO */}
         {aba === 'pomodoro' && (
           <div className="max-w-lg mx-auto my-8 bg-white border border-slate-200 rounded-3xl p-10 text-center space-y-6 shadow-md">
             <div className="flex justify-center gap-3">
@@ -1154,7 +1133,6 @@ export default function App() {
         )}
       </main>
 
-      {/* MODAL DE INSTRUÇÕES DE INSTALAÇÃO (iPhone / Navegadores sem prompt automático) */}
       {mostrarGuiaIOS && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
@@ -1193,11 +1171,10 @@ export default function App() {
         </div>
       )}
 
-      {/* RODAPÉ 100% LARGURA */}
       <footer className="w-full bg-gradient-to-r from-indigo-800 via-blue-700 to-teal-600 text-white mt-auto">
         <div className="w-full px-4 sm:px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
           <span>
-            <strong className="text-amber-300">Aprova Quiterianópolis</strong> • Edital nº 001/2026
+            <strong className="text-amber-300">Aprova Quiterianópolis</strong> • Edital nº 001/2026 - Retificado (Aditivo nº 01/2026)
           </span>
           <span>
             Desenvolvido por <strong className="text-white">Pedro Jr</strong>
