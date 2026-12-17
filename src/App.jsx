@@ -19,7 +19,10 @@ import {
   Users,
   Search,
   Download,
-  X
+  X,
+  Heart,
+  Copy,
+  Check
 } from 'lucide-react';
 
 // ================= DADOS OFICIAIS DO EDITAL Nº 001/2026 - RETIFICADO (ADITIVO Nº 01/2026) =================
@@ -37,6 +40,15 @@ const INFO_EDITAL = {
       { titulo: 'Certificados de 80h ou mais', valor: '0,30 cada (máx. 3 = 0,90)' }
     ]
   }
+};
+
+
+// ================= CONFIGURAÇÃO DO PIX PARA DOAÇÃO =================
+const PIX_INFO = {
+  chave: '00143670336', // <-- Substitua pela sua chave Pix
+  tipo: 'CPF',     // <-- Ex: E-mail, Celular, CPF ou Chave Aleatória
+  beneficiario: 'Pedro Júnior Gonçalves Veloso',
+  banco: 'Bradesco'           // <-- Ex: Nubank, Banco do Brasil, Caixa
 };
 
 const CRONOGRAMA_EDITAL = [
@@ -365,6 +377,25 @@ export default function App() {
 
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [mostrarGuiaIOS, setMostrarGuiaIOS] = useState(false);
+  const [mostrarPix, setMostrarPix] = useState(false);
+  const [pixCopiado, setPixCopiado] = useState(false);
+
+  const handleCopiarPix = async () => {
+    try {
+      await navigator.clipboard.writeText(PIX_INFO.chave);
+      setPixCopiado(true);
+      setTimeout(() => setPixCopiado(false), 2500);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = PIX_INFO.chave;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      setPixCopiado(true);
+      setTimeout(() => setPixCopiado(false), 2500);
+    }
+  };
   const [appInstalado, setAppInstalado] = useState(false);
 
   useEffect(() => {
@@ -578,6 +609,15 @@ export default function App() {
                 <span className="sm:hidden">App</span>
               </button>
             )}
+            <button
+              onClick={() => setMostrarPix(true)}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs shadow whitespace-nowrap transition hover:scale-105 cursor-pointer"
+              title="Apoiar o projeto via Pix"
+            >
+              <Heart className="w-3.5 h-3.5 fill-current" />
+              <span className="hidden sm:inline">Apoiar (Pix)</span>
+              <span className="sm:hidden">Pix</span>
+            </button>
             <a
               href={INFO_EDITAL.siteBanca}
               target="_blank"
@@ -1171,14 +1211,89 @@ export default function App() {
         </div>
       )}
 
+      {mostrarPix && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-extrabold text-slate-800 text-base flex items-center gap-2">
+                <Heart className="w-5 h-5 text-rose-500 fill-rose-500" />
+                Apoiar o Aprova Quiterianópolis
+              </h3>
+              <button
+                onClick={() => setMostrarPix(false)}
+                className="p-1 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Este projeto é gratuito para ajudar nos estudos da nossa região. Se ele está sendo útil para você, qualquer contribuição via Pix ajuda a manter tudo no ar!
+            </p>
+
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500 font-semibold">Tipo:</span>
+                <span className="text-slate-800 font-bold">{PIX_INFO.tipo}</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500 font-semibold">Favorecido:</span>
+                <span className="text-slate-800 font-bold text-right">{PIX_INFO.beneficiario}</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500 font-semibold">Banco:</span>
+                <span className="text-slate-800 font-bold">{PIX_INFO.banco}</span>
+              </div>
+              <div className="pt-2 border-t border-slate-200">
+                <span className="text-[11px] uppercase tracking-wider font-bold text-slate-500 block mb-1">
+                  Chave Pix
+                </span>
+                <div className="flex items-center gap-2">
+                  <code className="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-[11px] font-mono text-slate-800 break-all select-all">
+                    {PIX_INFO.chave}
+                  </code>
+                  <button
+                    onClick={handleCopiarPix}
+                    className={`px-3 py-2 rounded-lg font-bold text-xs flex items-center gap-1 shrink-0 transition cursor-pointer ${
+                      pixCopiado
+                        ? 'bg-emerald-500 text-white'
+                        : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                    }`}
+                  >
+                    {pixCopiado ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    {pixCopiado ? 'Copiado!' : 'Copiar'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setMostrarPix(false)}
+              className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer"
+            >
+              Fechar
+            </button>
+          </div>
+        </div>
+      )}
+
       <footer className="w-full bg-gradient-to-r from-indigo-800 via-blue-700 to-teal-600 text-white mt-auto">
         <div className="w-full px-4 sm:px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
           <span>
             <strong className="text-amber-300">Aprova Quiterianópolis</strong> • Edital nº 001/2026 - Retificado (Aditivo nº 01/2026)
           </span>
-          <span>
-            Desenvolvido por <strong className="text-white">Pedro Jr</strong>
-          </span>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setMostrarPix(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-rose-500 text-white font-bold text-[11px] transition cursor-pointer"
+            >
+              <Heart className="w-3 h-3 fill-current" />
+              Apoiar com Pix
+            </button>
+            <span>
+              Desenvolvido por <strong className="text-white">Pedro Jr</strong>
+            </span>
+          </div>
         </div>
       </footer>
     </div>
