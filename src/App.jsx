@@ -32,6 +32,7 @@ const INFO_EDITAL = {
   orgao: 'Prefeitura Municipal de Quiterianópolis - CE',
   banca: 'Universidade Patativa do Assaré (UPA)',
   siteBanca: 'https://www.universidadepatativa.com.br',
+  linkInscricao: 'https://candidato.selecoesupa.com/login',
   provaTitulos: {
     itens: [
       { titulo: 'Doutorado', valor: '1,10 (máx. 1)' },
@@ -619,7 +620,7 @@ export default function App() {
               <span className="sm:hidden">Pix</span>
             </button>
             <a
-              href={INFO_EDITAL.siteBanca}
+              href={INFO_EDITAL.linkInscricao}
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs shadow whitespace-nowrap transition hover:scale-105"
@@ -667,7 +668,7 @@ export default function App() {
                   <p className="text-xs text-amber-200 font-medium mt-1">Boleto até 11/01/2027</p>
                 </div>
                 <a
-                  href={INFO_EDITAL.siteBanca}
+                  href={INFO_EDITAL.linkInscricao}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 mt-4 px-3.5 py-2 rounded-xl bg-white text-blue-700 hover:bg-amber-300 hover:text-slate-900 font-extrabold text-xs transition shadow"
