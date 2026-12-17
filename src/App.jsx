@@ -595,7 +595,7 @@ export default function App() {
             <img
               src="/logo.png"
               alt="Logo Aprova Quiterianópolis"
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border-2 border-white/40 shadow shrink-0"
+              className="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0"
             />
             <div className="leading-tight">
               <h1
