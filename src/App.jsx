@@ -1380,7 +1380,7 @@ export default function App() {
             <img
               src="/anuncio.png"
               alt="Logo do Parceiro"
-              className="w-16 h-16 object-contain rounded-xl bg-slate-50 border border-slate-100 p-1 shrink-0"
+              className="w-44 sm:w-52 h-20 sm:h-24 object-contain rounded-xl shrink-0"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}
