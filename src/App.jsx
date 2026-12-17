@@ -1375,37 +1375,24 @@ export default function App() {
 
       {/* ================= ESPAÇO DE PROPAGANDA / PARCEIRO ================= */}
       <section className="w-full px-4 sm:px-6 lg:px-10 pb-6">
-        <div className="max-w-5xl mx-auto bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-            <img
-              src="/anuncio.png"
-              alt="Logo do Parceiro"
-              className="w-44 sm:w-52 h-20 sm:h-24 object-contain rounded-xl shrink-0"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-            <div>
-              <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full mb-1">
-                Apoio / Publicidade
-              </span>
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-800">
-                CLÍNICA BENEVIDES
-              </h3>
-              <p className="text-xs text-slate-600 mt-0.5">
-                ODONTOLOGIA AVANÇADA
-              </p>
-            </div>
-          </div>
+        <div className="max-w-5xl mx-auto bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-center sm:justify-center gap-6">
+          <img
+            src="/anuncio.png"
+            alt="Logo Clínica Benevides"
+            className="w-60 sm:w-72 h-24 sm:h-28 object-contain shrink-0"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+          />
 
           <a
             href="https://wa.me/5588981854595?text=Ol%C3%A1!%20Vi%20seu%20an%C3%BAncio%20no%20Aprova%20Quiterian%C3%B3polis."
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow whitespace-nowrap transition hover:scale-105 shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow whitespace-nowrap transition hover:scale-105 shrink-0"
           >
             <span>Entrar em Contato</span>
-            <ExternalLink className="w-3.5 h-3.5" />
+            <ExternalLink className="w-4 h-4" />
           </a>
         </div>
       </section>
