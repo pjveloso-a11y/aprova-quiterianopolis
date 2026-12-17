@@ -10,3 +10,14 @@ body,
   padding: 0 !important;
   display: block !important;
 }
+
+/* Aumenta a leitura de todas as fontes do site de forma proporcional */
+html {
+  font-size: 18px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 19px;
+  }
+}
