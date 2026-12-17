@@ -13,11 +13,11 @@ body,
 
 /* Aumenta a leitura de todas as fontes do site de forma proporcional */
 html {
-  font-size: 18px;
+  font-size: 17px;
 }
 
 @media (min-width: 1024px) {
   html {
-    font-size: 19px;
+    font-size: 18px;
   }
 }
