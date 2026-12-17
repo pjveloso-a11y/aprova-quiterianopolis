@@ -331,12 +331,38 @@ const LINKS_ESTUDO_POR_AREA = [
   }
 ];
 
-// ================= COMPONENTE PRINCIPAL =================
+// ================= COMPONENTE PRINCIPAL (LAYOUT V11 - FULL SCREEN DESKTOP) =================
 
 export default function App() {
   const [aba, setAba] = useState('guia');
   const [buscaVaga, setBuscaVaga] = useState('');
   const [filtroNivel, setFiltroNivel] = useState('Todos');
+
+  // Força largura 100% no html, body e #root via JS para eliminar qualquer CSS antigo do Vite
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const root = document.getElementById('root');
+
+    html.style.width = '100%';
+    html.style.maxWidth = '100%';
+    html.style.margin = '0';
+    html.style.padding = '0';
+
+    body.style.width = '100%';
+    body.style.maxWidth = '100%';
+    body.style.margin = '0';
+    body.style.padding = '0';
+    body.style.display = 'block';
+    body.style.backgroundColor = '#f8fafc';
+
+    if (root) {
+      root.style.width = '100%';
+      root.style.maxWidth = '100%';
+      root.style.margin = '0';
+      root.style.padding = '0';
+    }
+  }, []);
 
   // Controle de instalação do App (PWA)
   const [deferredPrompt, setDeferredPrompt] = useState(null);
@@ -396,7 +422,6 @@ export default function App() {
     [cargoId]
   );
 
-  // Monta os tópicos (Comuns do nível + Específicos do cargo)
   const disciplinasDoCargo = useMemo(() => {
     const comuns = CONTEUDOS_COMUNS[cargoAtual.nivel] || [];
     const especificos = {
@@ -407,7 +432,6 @@ export default function App() {
     return [...comuns, especificos];
   }, [cargoAtual]);
 
-  // Marcações (lido / resumido / revisado) salvas por chave única
   const [checks, setChecks] = useState(() => {
     const salvo = localStorage.getItem('aprova_qt_checks_v3');
     return salvo ? JSON.parse(salvo) : {};
@@ -491,7 +515,6 @@ export default function App() {
     });
   }, [buscaVaga, filtroNivel]);
 
-  // Cores vibrantes para as disciplinas
   const coresDisciplina = [
     'from-blue-600 to-cyan-500',
     'from-purple-600 to-fuchsia-500',
@@ -499,71 +522,65 @@ export default function App() {
     'from-amber-500 to-orange-500'
   ];
 
-  // Cores dos botões de status
   const estilosCheck = {
-    lido: 'bg-sky-500 text-white border-sky-400 shadow-md shadow-sky-500/25',
-    resumido: 'bg-violet-600 text-white border-violet-500 shadow-md shadow-violet-500/25',
-    revisado: 'bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-500/25'
+    lido: 'bg-sky-500 text-white border-sky-400 shadow-sm',
+    resumido: 'bg-violet-600 text-white border-violet-500 shadow-sm',
+    revisado: 'bg-emerald-500 text-white border-emerald-400 shadow-sm'
   };
 
-  // Abas com cores individuais
   const navAbas = [
-    { id: 'guia', label: 'Edital, Datas & Vagas', icon: FileText, ativoCls: 'from-blue-600 to-indigo-600 shadow-blue-500/30' },
-    { id: 'edital', label: 'Edital Verticalizado', icon: BookOpen, ativoCls: 'from-emerald-500 to-teal-600 shadow-emerald-500/30' },
-    { id: 'simulado', label: 'Simulados', icon: CheckCircle2, ativoCls: 'from-violet-600 to-purple-600 shadow-purple-500/30' },
-    { id: 'materiais', label: 'Links & Materiais', icon: ExternalLink, ativoCls: 'from-cyan-500 to-blue-600 shadow-cyan-500/30' },
-    { id: 'flashcards', label: 'Flashcards', icon: Layers, ativoCls: 'from-amber-500 to-orange-500 shadow-orange-500/30' },
-    { id: 'pomodoro', label: 'Pomodoro', icon: Clock, ativoCls: 'from-rose-500 to-pink-600 shadow-rose-500/30' }
+    { id: 'guia', label: 'Edital, Datas & Vagas', icon: FileText, ativoCls: 'from-blue-600 to-indigo-600' },
+    { id: 'edital', label: 'Edital Verticalizado', icon: BookOpen, ativoCls: 'from-emerald-500 to-teal-600' },
+    { id: 'simulado', label: 'Simulados', icon: CheckCircle2, ativoCls: 'from-violet-600 to-purple-600' },
+    { id: 'materiais', label: 'Links & Materiais', icon: ExternalLink, ativoCls: 'from-cyan-500 to-blue-600' },
+    { id: 'flashcards', label: 'Flashcards', icon: Layers, ativoCls: 'from-amber-500 to-orange-500' },
+    { id: 'pomodoro', label: 'Pomodoro', icon: Clock, ativoCls: 'from-rose-500 to-pink-600' }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-sky-50 to-emerald-50 text-slate-800 font-sans">
-      {/* CABEÇALHO VIBRANTE */}
-      <header className="sticky top-0 z-40 bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-500 text-white shadow-lg">
-        <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3.5">
+    <div className="min-h-screen w-full bg-slate-50 text-slate-800 font-sans flex flex-col">
+      {/* CABEÇALHO 100% TELA CHEIA E ALINHADO EM UMA ÚNICA LINHA */}
+      <header className="sticky top-0 z-40 w-full bg-gradient-to-r from-indigo-800 via-blue-700 to-teal-600 text-white shadow-md">
+        <div className="w-full px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+          {/* Logo + Título sem quebra de linha */}
+          <div className="flex items-center gap-3 min-w-0 shrink-0">
             <img
               src="/logo.png"
               alt="Logo Aprova Quiterianópolis"
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover border-2 border-white/40 shadow-md"
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover border-2 border-white/40 shadow shrink-0"
             />
-            <div>
+            <div className="leading-tight">
               <h1
-                className="text-2xl sm:text-4xl tracking-wide text-white leading-none"
+                className="text-xl sm:text-2xl xl:text-3xl tracking-wide text-white whitespace-nowrap leading-none"
                 style={{
                   fontFamily: "'Lobster', cursive",
-                  textShadow: '2px 2px 0px rgba(30, 58, 138, 0.7)'
+                  textShadow: '1px 1px 0px rgba(15, 23, 42, 0.5)'
                 }}
               >
-                Aprova{' '}
-                <span
-                  className="text-amber-300"
-                  style={{
-                    textShadow: '2px 2px 0px rgba(120, 53, 15, 0.55)'
-                  }}
-                >
-                  Quiterianópolis
-                </span>
+                Aprova <span className="text-amber-300">Quiterianópolis</span>
               </h1>
-              <p className="text-[11px] sm:text-xs font-medium text-blue-100 mt-1">Edital nº 001/2026 • Banca UPA</p>
+              <p className="text-[11px] font-medium text-blue-100 mt-0.5 whitespace-nowrap">
+                Edital nº 001/2026 • Banca UPA
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 text-xs">
-            <div className="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur border border-white/25">
-              <Calendar className="w-4 h-4 text-amber-300" />
+          {/* Indicadores e Botões à direita sem quebrar */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs whitespace-nowrap">
+              <Calendar className="w-3.5 h-3.5 text-amber-300" />
               <span className="text-blue-100">Prova:</span>
               <span className="font-bold text-white">21/02/2027</span>
             </div>
-            <div className="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur border border-white/25">
-              <BarChart3 className="w-4 h-4 text-emerald-300" />
+            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs whitespace-nowrap">
+              <BarChart3 className="w-3.5 h-3.5 text-emerald-300" />
               <span className="text-blue-100">Edital:</span>
               <span className="font-bold text-white">{progressoEdital}%</span>
             </div>
             {!appInstalado && (
               <button
                 onClick={handleInstalarApp}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold shadow-md transition-all hover:scale-105"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs shadow whitespace-nowrap transition hover:scale-105 cursor-pointer"
                 title="Instalar aplicativo na tela inicial"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -575,120 +592,165 @@ export default function App() {
               href={INFO_EDITAL.siteBanca}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold shadow-md transition-all hover:scale-105"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs shadow whitespace-nowrap transition hover:scale-105"
             >
               <span>Inscrever-se</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
+
+        {/* BARRA DE NAVEGAÇÃO INTEGRADA EM LINHA ÚNICA (NUNCA CORTA) */}
+        <div className="w-full bg-white border-b border-slate-200 shadow-sm">
+          <div className="w-full px-4 sm:px-6 lg:px-10">
+            <nav className="flex items-center gap-1.5 py-2 overflow-x-auto no-scrollbar">
+              {navAbas.map((item) => {
+                const Icon = item.icon;
+                const selecionado = aba === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setAba(item.id)}
+                    className={`flex-1 min-w-fit flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
+                      selecionado
+                        ? `bg-gradient-to-r ${item.ativoCls} text-white shadow`
+                        : 'text-slate-600 hover:text-indigo-700 hover:bg-slate-100'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
       </header>
 
-      {/* MENU DE NAVEGAÇÃO COLORIDO */}
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 pt-6">
-        <nav className="flex flex-wrap lg:flex-nowrap lg:justify-between gap-2 bg-white/90 backdrop-blur p-2 rounded-2xl border border-indigo-100 shadow-md overflow-x-auto">
-          {navAbas.map((item) => {
-            const Icon = item.icon;
-            const selecionado = aba === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setAba(item.id)}
-                className={`flex-1 flex items-center justify-center whitespace-nowrap gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                  selecionado
-                    ? `bg-gradient-to-r ${item.ativoCls} text-white shadow-lg scale-[1.02]`
-                    : 'text-slate-600 hover:text-indigo-700 hover:bg-indigo-50'
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {item.label}
-              </button>
-            );
-          })}
-        </nav>
-      </div>
-
-      <main className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
+      {/* CONTEÚDO PRINCIPAL 100% LARGURA DO MONITOR */}
+      <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-6 space-y-6">
         {/* ABA 1: EDITAL, DATAS E VAGAS OFICIAIS */}
         {aba === 'guia' && (
-          <div className="space-y-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-2xl p-5 shadow-lg shadow-blue-500/20 flex flex-col justify-between">
+          <div className="space-y-6">
+            {/* CARDS DE DESTAQUE EM 4 COLUNAS AMPLAS */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
                 <div>
-                  <p className="text-xs text-blue-100 font-medium">Inscrições Online</p>
-                  <p className="text-base font-extrabold mt-1">11/12/26 a 10/01/27</p>
-                  <p className="text-[11px] text-amber-200 font-semibold mt-1">Boleto até 11/01/2027</p>
+                  <p className="text-xs text-blue-100 font-semibold uppercase tracking-wide">Inscrições Online</p>
+                  <p className="text-xl font-extrabold mt-1">11/12/26 a 10/01/27</p>
+                  <p className="text-xs text-amber-200 font-medium mt-1">Boleto até 11/01/2027</p>
                 </div>
                 <a
                   href={INFO_EDITAL.siteBanca}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 mt-3 px-3 py-1.5 rounded-lg bg-white text-blue-700 hover:bg-amber-300 hover:text-slate-900 font-extrabold text-xs transition-colors shadow"
+                  className="inline-flex items-center justify-center gap-1.5 mt-4 px-3.5 py-2 rounded-xl bg-white text-blue-700 hover:bg-amber-300 hover:text-slate-900 font-extrabold text-xs transition shadow"
                 >
                   Fazer Inscrição <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
-              <div className="bg-gradient-to-br from-amber-500 to-orange-500 text-white rounded-2xl p-5 shadow-lg shadow-orange-500/20">
-                <p className="text-xs text-amber-100 font-medium">Prova Objetiva</p>
-                <p className="text-lg font-extrabold mt-1">21/02/2027</p>
-                <p className="text-[11px] text-amber-50 font-semibold mt-1.5">30 questões • 3h • Mín. 60%</p>
+
+              <div className="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
+                <div>
+                  <p className="text-xs text-amber-100 font-semibold uppercase tracking-wide">Prova Objetiva</p>
+                  <p className="text-2xl font-extrabold mt-1">21/02/2027</p>
+                </div>
+                <p className="text-xs text-amber-50 font-semibold mt-4 bg-white/15 px-3 py-1.5 rounded-lg inline-block w-fit">
+                  30 questões • 3h • Mín. 60%
+                </p>
               </div>
-              <div className="bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white rounded-2xl p-5 shadow-lg shadow-purple-500/20">
-                <p className="text-xs text-purple-100 font-medium">Taxas de Inscrição</p>
-                <p className="text-xs font-bold mt-1.5">Fund: R$ 100 | Médio: R$ 120</p>
-                <p className="text-xs font-bold">Superior: R$ 150,00</p>
+
+              <div className="bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
+                <div>
+                  <p className="text-xs text-purple-100 font-semibold uppercase tracking-wide">Taxas de Inscrição</p>
+                  <div className="mt-2 space-y-1 text-sm font-bold">
+                    <p>Fundamental: <span className="text-amber-200">R$ 100,00</span></p>
+                    <p>Médio / Técnico: <span className="text-amber-200">R$ 120,00</span></p>
+                    <p>Superior: <span className="text-amber-200">R$ 150,00</span></p>
+                  </div>
+                </div>
               </div>
-              <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-lg shadow-emerald-500/20">
-                <p className="text-xs text-emerald-100 font-medium">Banca Organizadora</p>
-                <p className="text-sm font-extrabold mt-1">Univ. Patativa (UPA)</p>
+
+              <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
+                <div>
+                  <p className="text-xs text-emerald-100 font-semibold uppercase tracking-wide">Banca Organizadora</p>
+                  <p className="text-lg font-extrabold mt-1">Univ. Patativa do Assaré (UPA)</p>
+                </div>
                 <a
                   href={INFO_EDITAL.siteBanca}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] text-white font-bold underline decoration-white/60 hover:decoration-white mt-1.5"
+                  className="inline-flex items-center justify-center gap-1.5 mt-4 px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white hover:text-emerald-700 text-white font-bold text-xs transition"
                 >
-                  Acessar portal oficial <ExternalLink className="w-3 h-3" />
+                  Acessar portal oficial <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
 
-            <div className="bg-white border border-indigo-100 rounded-2xl overflow-hidden shadow-md">
-              <div className="px-5 py-4 bg-gradient-to-r from-indigo-600 to-blue-500 text-white flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-amber-300" />
-                <h2 className="font-bold">Cronograma Oficial (Anexo I)</h2>
-              </div>
-              <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
-                {CRONOGRAMA_EDITAL.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className={`px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm ${
-                      item.destaque
-                        ? 'bg-gradient-to-r from-amber-50 to-emerald-50 border-l-4 border-emerald-500'
-                        : 'hover:bg-indigo-50/40'
-                    }`}
-                  >
-                    <span
-                      className={`font-mono font-bold whitespace-nowrap px-2.5 py-0.5 rounded-lg ${
+            {/* LAYOUT DE 2 COLUNAS NO PC: CRONOGRAMA + PROVA DE TÍTULOS */}
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+              <div className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                <div className="px-5 py-4 bg-gradient-to-r from-indigo-700 to-blue-600 text-white flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-amber-300" />
+                  <h2 className="font-bold text-sm sm:text-base">Cronograma Oficial (Anexo I)</h2>
+                </div>
+                <div className="divide-y divide-slate-100 max-h-[460px] overflow-y-auto">
+                  {CRONOGRAMA_EDITAL.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className={`px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm ${
                         item.destaque
-                          ? 'bg-emerald-500 text-white'
-                          : 'bg-indigo-100 text-indigo-700'
+                          ? 'bg-emerald-50 border-l-4 border-emerald-500'
+                          : 'hover:bg-slate-50'
                       }`}
                     >
-                      {item.data}
-                    </span>
-                    <span className={`sm:text-right ${item.destaque ? 'font-extrabold text-emerald-800' : 'text-slate-700'}`}>
-                      {item.evento}
-                    </span>
+                      <span
+                        className={`font-mono font-bold whitespace-nowrap px-2.5 py-1 rounded-md w-fit ${
+                          item.destaque
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-indigo-50 text-indigo-700'
+                        }`}
+                      >
+                        {item.data}
+                      </span>
+                      <span className={`sm:text-right ${item.destaque ? 'font-bold text-emerald-900' : 'text-slate-700'}`}>
+                        {item.evento}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                <div className="px-5 py-4 bg-gradient-to-r from-purple-700 to-fuchsia-600 text-white">
+                  <h3 className="font-bold text-sm sm:text-base">2ª Etapa — Prova de Títulos</h3>
+                  <p className="text-[11px] text-purple-100 mt-0.5">Somente Nível Superior • Máx. 4,00 pts</p>
+                </div>
+                <div className="p-5 space-y-3 flex-1">
+                  <p className="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <strong>Entrega presencial:</strong> 22 e 23/03/2027 (09h às 15h) na Prefeitura Municipal (Av. Laurindo Gomes, nº 152, Centro).
+                  </p>
+                  <div className="space-y-2.5">
+                    {INFO_EDITAL.provaTitulos.itens.map((t, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3.5 rounded-xl bg-purple-50/70 border border-purple-100 flex items-center justify-between gap-2 text-xs"
+                      >
+                        <p className="text-slate-700 font-semibold">{t.titulo}</p>
+                        <p className="font-extrabold text-purple-700 whitespace-nowrap">{t.valor}</p>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                </div>
               </div>
             </div>
 
-            <div className="bg-white border border-indigo-100 rounded-2xl overflow-hidden shadow-md">
-              <div className="px-5 py-4 bg-gradient-to-r from-teal-600 to-emerald-500 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            {/* TABELA DE VAGAS 100% LARGURA */}
+            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+              <div className="px-5 py-4 bg-gradient-to-r from-teal-700 to-emerald-600 text-white flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <Users className="w-5 h-5 text-amber-200" />
-                  <h2 className="font-bold">Vagas por Secretaria e Lotação (Quadros A a S)</h2>
+                  <h2 className="font-bold text-sm sm:text-base">Vagas por Secretaria e Lotação (Quadros A a S)</h2>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="relative">
@@ -698,13 +760,13 @@ export default function App() {
                       value={buscaVaga}
                       onChange={(e) => setBuscaVaga(e.target.value)}
                       placeholder="Buscar cargo ou distrito..."
-                      className="pl-8 pr-3 py-1.5 rounded-lg bg-white text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-300"
+                      className="pl-8 pr-3 py-2 rounded-lg bg-white text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-300 w-56"
                     />
                   </div>
                   <select
                     value={filtroNivel}
                     onChange={(e) => setFiltroNivel(e.target.value)}
-                    className="px-3 py-1.5 rounded-lg bg-white text-xs text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-amber-300"
+                    className="px-3 py-2 rounded-lg bg-white text-xs text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-amber-300"
                   >
                     <option value="Todos">Todos os Níveis</option>
                     <option value="Fundamental">Fundamental</option>
@@ -715,29 +777,29 @@ export default function App() {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead className="bg-slate-100 text-slate-600 uppercase text-[11px] tracking-wider border-b border-slate-200">
                     <tr>
-                      <th className="px-4 py-3">Área / Lotação</th>
-                      <th className="px-4 py-3">Cargo(s)</th>
-                      <th className="px-4 py-3">Nível</th>
-                      <th className="px-4 py-3 text-center">Vagas</th>
-                      <th className="px-4 py-3 text-center">CR</th>
-                      <th className="px-4 py-3">CH</th>
-                      <th className="px-4 py-3">Vencimento</th>
+                      <th className="px-5 py-3">Área / Lotação</th>
+                      <th className="px-5 py-3">Cargo(s)</th>
+                      <th className="px-5 py-3">Nível</th>
+                      <th className="px-5 py-3 text-center">Vagas</th>
+                      <th className="px-5 py-3 text-center">CR</th>
+                      <th className="px-5 py-3">CH</th>
+                      <th className="px-5 py-3">Vencimento</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {vagasFiltradas.map((v, i) => (
-                      <tr key={i} className="hover:bg-sky-50/70 transition-colors">
-                        <td className="px-4 py-3 font-semibold text-teal-700 whitespace-nowrap">
-                          <MapPin className="w-3 h-3 inline mr-1 opacity-75" />
+                      <tr key={i} className="hover:bg-blue-50/50 transition-colors">
+                        <td className="px-5 py-3 font-semibold text-teal-700 whitespace-nowrap">
+                          <MapPin className="w-3.5 h-3.5 inline mr-1 opacity-75" />
                           {v.area}
                         </td>
-                        <td className="px-4 py-3 text-slate-900 font-bold">{v.cargo}</td>
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-3 text-slate-900 font-bold">{v.cargo}</td>
+                        <td className="px-5 py-3">
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${
                               v.nivel.includes('Superior')
                                 ? 'bg-purple-100 text-purple-700'
                                 : v.nivel.includes('Médio')
@@ -748,34 +810,14 @@ export default function App() {
                             {v.nivel}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-center font-extrabold text-indigo-700">{v.vagas}</td>
-                        <td className="px-4 py-3 text-center text-slate-500 font-semibold">{v.cr}</td>
-                        <td className="px-4 py-3 text-slate-600">{v.ch}</td>
-                        <td className="px-4 py-3 text-emerald-700 font-extrabold whitespace-nowrap">{v.salario}</td>
+                        <td className="px-5 py-3 text-center font-extrabold text-indigo-700">{v.vagas}</td>
+                        <td className="px-5 py-3 text-center text-slate-500 font-semibold">{v.cr}</td>
+                        <td className="px-5 py-3 text-slate-600">{v.ch}</td>
+                        <td className="px-5 py-3 text-emerald-700 font-extrabold whitespace-nowrap">{v.salario}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-              </div>
-            </div>
-
-            <div className="bg-white border border-purple-100 rounded-2xl p-5 shadow-md">
-              <h3 className="font-extrabold text-purple-800 mb-1.5">
-                2ª Etapa — Prova de Títulos (Somente Nível Superior • Máx. 4,00 pts)
-              </h3>
-              <p className="text-xs text-slate-500 mb-4">
-                Entrega presencial em 22 e 23/03/2027 (09h às 15h) na Prefeitura Municipal (Av. Laurindo Gomes, nº 152, Centro).
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                {INFO_EDITAL.provaTitulos.itens.map((t, idx) => (
-                  <div
-                    key={idx}
-                    className="p-3.5 rounded-xl bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-200"
-                  >
-                    <p className="text-slate-700 font-semibold">{t.titulo}</p>
-                    <p className="font-extrabold text-purple-700 mt-1 text-sm">{t.valor}</p>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
@@ -784,40 +826,22 @@ export default function App() {
         {/* ABA 2: EDITAL VERTICALIZADO POR CARGO */}
         {aba === 'edital' && (
           <div className="space-y-6">
-            <div className="bg-white border border-emerald-200 rounded-2xl p-5 space-y-4 shadow-md">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h2 className="text-lg font-extrabold text-slate-800 flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-emerald-500" />
-                    Edital Verticalizado por Cargo
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Escolha seu cargo para carregar o programa oficial do Anexo III (salvo no seu aparelho).
-                  </p>
-                </div>
-
-                <div className="w-full sm:w-60">
-                  <div className="flex justify-between text-xs mb-1.5">
-                    <span className="text-slate-600 font-semibold">Conclusão Geral</span>
-                    <span className="font-extrabold text-emerald-600">{progressoEdital}%</span>
-                  </div>
-                  <div className="h-3.5 bg-slate-200 rounded-full overflow-hidden shadow-inner">
-                    <div
-                      className="h-full bg-gradient-to-r from-blue-500 via-teal-500 to-emerald-500 transition-all duration-300"
-                      style={{ width: `${progressoEdital}%` }}
-                    />
-                  </div>
-                </div>
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h2 className="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-emerald-500" />
+                  Edital Verticalizado por Cargo
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500">
+                  Escolha seu cargo para carregar o programa oficial do Anexo III (seu progresso fica salvo automaticamente).
+                </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-3 border-t border-slate-100">
-                <label className="text-xs font-bold text-slate-700 whitespace-nowrap">
-                  Cargo escolhido:
-                </label>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <select
                   value={cargoId}
                   onChange={(e) => setCargoId(e.target.value)}
-                  className="w-full sm:max-w-md px-3.5 py-2.5 rounded-xl bg-emerald-50 border-2 border-emerald-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500"
+                  className="w-full sm:w-96 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500"
                 >
                   {CARGOS_CONTEUDOS.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -825,117 +849,134 @@ export default function App() {
                     </option>
                   ))}
                 </select>
+
+                <div className="w-full sm:w-52 shrink-0">
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="text-slate-600 font-semibold">Conclusão Geral</span>
+                    <span className="font-extrabold text-emerald-600">{progressoEdital}%</span>
+                  </div>
+                  <div className="h-3 bg-slate-200 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-gradient-to-r from-blue-500 via-teal-500 to-emerald-500 transition-all duration-300"
+                      style={{ width: `${progressoEdital}%` }}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
-            {disciplinasDoCargo.map((disc, dIdx) => (
-              <div key={disc.id} className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-md">
-                <div
-                  className={`px-5 py-3.5 bg-gradient-to-r ${
-                    coresDisciplina[dIdx % coresDisciplina.length]
-                  } text-white flex items-center justify-between`}
-                >
-                  <span className="font-bold text-sm">{disc.disciplina}</span>
-                  <span className="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-semibold">
-                    {disc.topicos.length} tópicos
-                  </span>
-                </div>
-                <div className="divide-y divide-slate-100">
-                  {disc.topicos.map((titulo, idx) => (
-                    <div
-                      key={idx}
-                      className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50 transition-colors"
-                    >
-                      <span className="text-sm font-medium text-slate-700">{titulo}</span>
-                      <div className="flex items-center gap-2 text-xs shrink-0">
-                        {['lido', 'resumido', 'revisado'].map((campo) => {
-                          const marcado = !!checks[`${cargoAtual.id}:${disc.id}:${idx}:${campo}`];
-                          return (
-                            <button
-                              key={campo}
-                              onClick={() => alternarCheck(disc.id, idx, campo)}
-                              className={`px-3 py-1.5 rounded-lg border font-bold capitalize transition-all ${
-                                marcado
-                                  ? estilosCheck[campo]
-                                  : 'bg-slate-100 border-slate-200 text-slate-500 hover:bg-slate-200'
-                              }`}
-                            >
-                              {marcado ? '✓ ' : ''}
-                              {campo}
-                            </button>
-                          );
-                        })}
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+              {disciplinasDoCargo.map((disc, dIdx) => (
+                <div key={disc.id} className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                  <div
+                    className={`px-5 py-3.5 bg-gradient-to-r ${
+                      coresDisciplina[dIdx % coresDisciplina.length]
+                    } text-white flex items-center justify-between`}
+                  >
+                    <span className="font-bold text-sm">{disc.disciplina}</span>
+                    <span className="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-semibold whitespace-nowrap">
+                      {disc.topicos.length} tópicos
+                    </span>
+                  </div>
+                  <div className="divide-y divide-slate-100">
+                    {disc.topicos.map((titulo, idx) => (
+                      <div
+                        key={idx}
+                        className="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50 transition-colors"
+                      >
+                        <span className="text-xs sm:text-sm font-medium text-slate-700">{titulo}</span>
+                        <div className="flex items-center gap-1.5 text-xs shrink-0">
+                          {['lido', 'resumido', 'revisado'].map((campo) => {
+                            const marcado = !!checks[`${cargoAtual.id}:${disc.id}:${idx}:${campo}`];
+                            return (
+                              <button
+                                key={campo}
+                                onClick={() => alternarCheck(disc.id, idx, campo)}
+                                className={`px-2.5 py-1 rounded-lg border font-bold capitalize transition-all cursor-pointer ${
+                                  marcado
+                                    ? estilosCheck[campo]
+                                    : 'bg-slate-100 border-slate-200 text-slate-500 hover:bg-slate-200'
+                                }`}
+                              >
+                                {marcado ? '✓ ' : ''}
+                                {campo}
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         )}
 
         {/* ABA 3: SIMULADO */}
         {aba === 'simulado' && (
           <div className="space-y-5">
-            <div className="bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-2xl p-4 flex items-center justify-between text-xs sm:text-sm shadow-lg shadow-purple-500/20">
+            <div className="bg-gradient-to-r from-violet-700 to-purple-600 text-white rounded-2xl p-4 flex items-center justify-between text-xs sm:text-sm shadow">
               <span>
-                Acertos:{' '}
+                Desempenho:{' '}
                 <strong className="text-amber-300">
-                  {statsSimulado.acertos}/{statsSimulado.respondidas}
+                  {statsSimulado.acertos}/{statsSimulado.respondidas} acertos
                 </strong>{' '}
                 ({statsSimulado.taxa}%)
               </span>
               <button
                 onClick={() => setRespostas({})}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 font-bold transition"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 font-bold transition cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" /> Limpar
+                <RotateCcw className="w-3.5 h-3.5" /> Limpar Respostas
               </button>
             </div>
-            {QUESTOES.map((q, idx) => {
-              const resp = respostas[q.id];
-              const jaRespondeu = resp !== undefined;
-              return (
-                <div key={q.id} className="bg-white border border-purple-100 rounded-2xl p-5 space-y-4 shadow-md">
-                  <span className="inline-block text-xs px-3 py-1 rounded-full bg-purple-100 text-purple-700 font-extrabold">
-                    Questão {idx + 1} • {q.disciplina}
-                  </span>
-                  <p className="text-sm sm:text-base font-semibold text-slate-800">{q.enunciado}</p>
-                  <div className="grid gap-2.5">
-                    {q.alternativas.map((alt, i) => (
-                      <button
-                        key={i}
-                        disabled={jaRespondeu}
-                        onClick={() => setRespostas((p) => ({ ...p, [q.id]: i }))}
-                        className={`text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm font-medium transition-all ${
-                          jaRespondeu
-                            ? i === q.correta
-                              ? 'bg-emerald-50 border-emerald-500 text-emerald-800 font-bold'
-                              : i === resp
-                              ? 'bg-rose-50 border-rose-500 text-rose-800 font-bold'
-                              : 'bg-slate-50 border-slate-200 text-slate-400'
-                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-purple-400 hover:bg-purple-50'
-                        }`}
-                      >
-                        <strong className="mr-1">{String.fromCharCode(65 + i)})</strong> {alt}
-                      </button>
-                    ))}
-                  </div>
-                  {jaRespondeu && (
-                    <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700">
-                      <strong className="text-amber-700">Comentário:</strong> {q.comentario}
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
+              {QUESTOES.map((q, idx) => {
+                const resp = respostas[q.id];
+                const jaRespondeu = resp !== undefined;
+                return (
+                  <div key={q.id} className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-sm flex flex-col">
+                    <span className="inline-block w-fit text-xs px-3 py-1 rounded-full bg-purple-100 text-purple-700 font-extrabold">
+                      Questão {idx + 1} • {q.disciplina}
+                    </span>
+                    <p className="text-sm font-semibold text-slate-800">{q.enunciado}</p>
+                    <div className="grid gap-2 mt-auto">
+                      {q.alternativas.map((alt, i) => (
+                        <button
+                          key={i}
+                          disabled={jaRespondeu}
+                          onClick={() => setRespostas((p) => ({ ...p, [q.id]: i }))}
+                          className={`text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                            jaRespondeu
+                              ? i === q.correta
+                                ? 'bg-emerald-50 border-emerald-500 text-emerald-800 font-bold'
+                                : i === resp
+                                ? 'bg-rose-50 border-rose-500 text-rose-800 font-bold'
+                                : 'bg-slate-50 border-slate-200 text-slate-400'
+                              : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-purple-400 hover:bg-purple-50'
+                          }`}
+                        >
+                          <strong className="mr-1">{String.fromCharCode(65 + i)})</strong> {alt}
+                        </button>
+                      ))}
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                    {jaRespondeu && (
+                      <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700">
+                        <strong className="text-amber-700">Comentário:</strong> {q.comentario}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
 
-        {/* ABA: LINKS DE ESTUDO E SIMULADOS POR ÁREA */}
+        {/* ABA 4: LINKS E MATERIAIS POR ÁREA (3 COLUNAS NO PC) */}
         {aba === 'materiais' && (
           <div className="space-y-6">
-            <div className="bg-white border border-cyan-200 rounded-2xl p-5 shadow-md">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
               <h2 className="text-lg font-extrabold text-slate-800 flex items-center gap-2">
                 <ExternalLink className="w-5 h-5 text-cyan-600" />
                 Links de Estudo e Simulados por Área
@@ -945,18 +986,18 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {LINKS_ESTUDO_POR_AREA.map((item, idx) => (
                 <div
                   key={idx}
-                  className={`bg-white border ${item.borda} rounded-2xl overflow-hidden shadow-md flex flex-col`}
+                  className={`bg-white border ${item.borda} rounded-2xl overflow-hidden shadow-sm flex flex-col`}
                 >
                   <div className={`px-5 py-3.5 bg-gradient-to-r ${item.cor} text-white`}>
-                    <h3 className="font-extrabold text-sm sm:text-base">{item.area}</h3>
+                    <h3 className="font-extrabold text-sm">{item.area}</h3>
                     <p className="text-[11px] text-white/90 mt-0.5">{item.descricao}</p>
                   </div>
 
-                  <div className="p-5 space-y-4 flex-1">
+                  <div className="p-4 space-y-4 flex-1">
                     <div>
                       <p className="text-[11px] uppercase tracking-wider font-extrabold text-slate-500 mb-2">
                         Conteúdos para Estudar
@@ -968,7 +1009,7 @@ export default function App() {
                             href={link.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-blue-50 hover:border-blue-300 text-xs sm:text-sm font-semibold text-slate-700 hover:text-blue-700 transition-colors"
+                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 hover:bg-blue-50 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors"
                           >
                             <span>{link.titulo}</span>
                             <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-70" />
@@ -988,7 +1029,7 @@ export default function App() {
                             href={link.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200 hover:bg-emerald-100 hover:border-emerald-400 text-xs sm:text-sm font-semibold text-emerald-800 transition-colors"
+                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-emerald-50/70 border border-emerald-200 hover:bg-emerald-100 hover:border-emerald-400 text-xs font-semibold text-emerald-800 transition-colors"
                           >
                             <span>{link.titulo}</span>
                             <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-70" />
@@ -1003,21 +1044,21 @@ export default function App() {
           </div>
         )}
 
-        {/* ABA 4: FLASHCARDS */}
+        {/* ABA 5: FLASHCARDS */}
         {aba === 'flashcards' && (
-          <div className="max-w-xl mx-auto space-y-5">
+          <div className="max-w-2xl mx-auto py-8 space-y-6">
             <div
               onClick={() => setVirado(!virado)}
-              className={`cursor-pointer min-h-[260px] rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-xl transition-all transform hover:scale-[1.01] text-white ${
+              className={`cursor-pointer min-h-[280px] rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-lg transition-all transform hover:scale-[1.01] text-white ${
                 virado
                   ? 'bg-gradient-to-br from-emerald-500 to-teal-600'
                   : 'bg-gradient-to-br from-amber-500 to-orange-500'
               }`}
             >
-              <span className="text-[11px] uppercase tracking-wider font-extrabold bg-white/25 px-3 py-1 rounded-full mb-4">
+              <span className="text-xs uppercase tracking-wider font-extrabold bg-white/25 px-3 py-1 rounded-full mb-4">
                 {FLASHCARDS[indiceCard].disciplina} • {virado ? 'RESPOSTA' : 'PERGUNTA (clique para virar)'}
               </span>
-              <p className="text-xl font-bold leading-relaxed">
+              <p className="text-2xl font-bold leading-relaxed">
                 {virado ? FLASHCARDS[indiceCard].verso : FLASHCARDS[indiceCard].frente}
               </p>
             </div>
@@ -1027,11 +1068,11 @@ export default function App() {
                   setVirado(false);
                   setIndiceCard((i) => (i > 0 ? i - 1 : FLASHCARDS.length - 1));
                 }}
-                className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1 shadow hover:bg-slate-50"
+                className="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold flex items-center gap-1 shadow-sm hover:bg-slate-50 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" /> Anterior
               </button>
-              <span className="text-xs font-bold text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200">
+              <span className="text-xs font-bold text-slate-600 bg-white px-4 py-1.5 rounded-full border border-slate-200">
                 {indiceCard + 1} / {FLASHCARDS.length}
               </span>
               <button
@@ -1039,7 +1080,7 @@ export default function App() {
                   setVirado(false);
                   setIndiceCard((i) => (i < FLASHCARDS.length - 1 ? i + 1 : 0));
                 }}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold flex items-center gap-1 shadow-md hover:opacity-95"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold flex items-center gap-1 shadow hover:opacity-95 cursor-pointer"
               >
                 Próximo <ChevronRight className="w-4 h-4" />
               </button>
@@ -1047,19 +1088,19 @@ export default function App() {
           </div>
         )}
 
-        {/* ABA 5: POMODORO */}
+        {/* ABA 6: POMODORO */}
         {aba === 'pomodoro' && (
-          <div className="max-w-md mx-auto bg-white border border-rose-100 rounded-3xl p-8 text-center space-y-6 shadow-xl">
-            <div className="flex justify-center gap-2">
+          <div className="max-w-lg mx-auto my-8 bg-white border border-slate-200 rounded-3xl p-10 text-center space-y-6 shadow-md">
+            <div className="flex justify-center gap-3">
               <button
                 onClick={() => {
                   setAtivo(false);
                   setModoPausa(false);
                   setSegundos(50 * 60);
                 }}
-                className={`px-5 py-2 rounded-xl text-xs font-extrabold transition ${
+                className={`px-6 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
                   !modoPausa
-                    ? 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-md shadow-rose-500/30'
+                    ? 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow'
                     : 'bg-slate-100 text-slate-600'
                 }`}
               >
@@ -1071,9 +1112,9 @@ export default function App() {
                   setModoPausa(true);
                   setSegundos(10 * 60);
                 }}
-                className={`px-5 py-2 rounded-xl text-xs font-extrabold transition ${
+                className={`px-6 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
                   modoPausa
-                    ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-orange-500/30'
+                    ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow'
                     : 'bg-slate-100 text-slate-600'
                 }`}
               >
@@ -1081,7 +1122,7 @@ export default function App() {
               </button>
             </div>
             <div
-              className={`text-6xl font-black font-mono ${
+              className={`text-7xl font-black font-mono ${
                 modoPausa ? 'text-amber-500' : 'text-rose-600'
               }`}
             >
@@ -1090,7 +1131,7 @@ export default function App() {
             <div className="flex justify-center gap-3">
               <button
                 onClick={() => setAtivo(!ativo)}
-                className={`flex items-center gap-2 px-6 py-3 rounded-xl text-white font-bold text-sm shadow-lg transition ${
+                className={`flex items-center gap-2 px-7 py-3 rounded-xl text-white font-bold text-sm shadow transition cursor-pointer ${
                   modoPausa
                     ? 'bg-gradient-to-r from-amber-500 to-orange-500'
                     : 'bg-gradient-to-r from-rose-500 to-pink-600'
@@ -1104,7 +1145,7 @@ export default function App() {
                   setAtivo(false);
                   setSegundos(modoPausa ? 10 * 60 : 50 * 60);
                 }}
-                className="flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 transition"
+                className="flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 transition cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" /> Zerar
               </button>
@@ -1124,7 +1165,7 @@ export default function App() {
               </h3>
               <button
                 onClick={() => setMostrarGuiaIOS(false)}
-                className="p-1 rounded-full hover:bg-slate-100 text-slate-500"
+                className="p-1 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1144,7 +1185,7 @@ export default function App() {
             </div>
             <button
               onClick={() => setMostrarGuiaIOS(false)}
-              className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition"
+              className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition cursor-pointer"
             >
               Entendi
             </button>
@@ -1152,8 +1193,9 @@ export default function App() {
         </div>
       )}
 
-      <footer className="mt-12 bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-500 text-white">
-        <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      {/* RODAPÉ 100% LARGURA */}
+      <footer className="w-full bg-gradient-to-r from-indigo-800 via-blue-700 to-teal-600 text-white mt-auto">
+        <div className="w-full px-4 sm:px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
           <span>
             <strong className="text-amber-300">Aprova Quiterianópolis</strong> • Edital nº 001/2026
           </span>
