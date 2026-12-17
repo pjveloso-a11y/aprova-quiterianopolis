@@ -1,0 +1,24 @@
+{
+  "name": "Aprova Quiterianópolis",
+  "short_name": "Aprova QT",
+  "description": "Guia de estudos, edital verticalizado e simulados - Edital nº 001/2026",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
