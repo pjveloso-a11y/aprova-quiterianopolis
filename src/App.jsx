@@ -1390,10 +1390,10 @@ export default function App() {
                 Apoio / Publicidade
               </span>
               <h3 className="text-sm sm:text-base font-extrabold text-slate-800">
-                Clínica Benevides
+                CLÍNICA BENEVIDES
               </h3>
               <p className="text-xs text-slate-600 mt-0.5">
-                Odontologia avançada
+                ODONTOLOGIA AVANÇADA
               </p>
             </div>
           </div>
