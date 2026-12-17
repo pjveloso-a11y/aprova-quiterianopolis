@@ -686,7 +686,7 @@ export default function App() {
         {aba === 'guia' && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-              <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
+              <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between items-center text-center">
                 <div>
                   <p className="text-xs text-blue-100 font-semibold uppercase tracking-wide">Inscrições Online</p>
                   <p className="text-xl font-extrabold mt-1">11/12/26 a 10/01/27</p>
@@ -702,7 +702,7 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
+              <div className="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between items-center text-center">
                 <div>
                   <p className="text-xs text-amber-100 font-semibold uppercase tracking-wide">Prova Objetiva</p>
                   <p className="text-2xl font-extrabold mt-1">21/02/2027</p>
@@ -712,7 +712,7 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
+              <div className="bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between items-center text-center">
                 <div>
                   <p className="text-xs text-purple-100 font-semibold uppercase tracking-wide">Taxas de Inscrição</p>
                   <div className="mt-2 space-y-1 text-sm font-bold">
@@ -723,7 +723,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
+              <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between items-center text-center">
                 <div>
                   <p className="text-xs text-emerald-100 font-semibold uppercase tracking-wide">Banca Organizadora</p>
                   <p className="text-lg font-extrabold mt-1">Univ. Patativa do Assaré (UPA)</p>
