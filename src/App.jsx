@@ -915,59 +915,82 @@ export default function App() {
       <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-6 space-y-6">
         {aba === 'guia' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-              <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between items-center text-center">
-                <div>
-                  <p className="text-xs text-blue-100 font-semibold uppercase tracking-wide">Inscrições Online</p>
-                  <p className="text-xl font-extrabold mt-1">11/12/26 a 10/01/27</p>
-                  <p className="text-xs text-amber-200 font-medium mt-1">Boleto até 11/01/2027</p>
-                </div>
-                <a
-                  href={INFO_EDITAL.linkInscricao}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 mt-4 px-3.5 py-2 rounded-xl bg-white text-blue-700 hover:bg-amber-300 hover:text-slate-900 font-extrabold text-xs transition shadow"
-                >
-                  Fazer Inscrição <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
+            {/* ================= 4 CARDS COLORIDOS (COM FONTES MAIORES) ================= */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        {/* Card 1 — Azul: Inscrições */}
+        <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-5 shadow-md flex flex-col items-center justify-between text-center gap-3 min-h-[165px]">
+          <span className="text-sm font-bold uppercase tracking-wider text-blue-100">
+            Inscrições Online
+          </span>
+          <div>
+            <p className="text-2xl sm:text-3xl font-extrabold leading-tight">
+              11/12/26 a 10/01/27
+            </p>
+            <p className="text-sm sm:text-base font-medium text-blue-100 mt-1">
+              Boleto até 11/01/2027
+            </p>
+          </div>
+          <a
+            href="https://candidato.selecoesupa.com/login"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-white text-blue-700 hover:bg-blue-50 font-extrabold text-sm sm:text-base px-5 py-2.5 rounded-xl shadow transition hover:scale-105"
+          >
+            <span>Fazer Inscrição</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
 
-              <div className="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between items-center text-center">
-                <div>
-                  <p className="text-xs text-amber-100 font-semibold uppercase tracking-wide">Prova Objetiva</p>
-                  <p className="text-2xl font-extrabold mt-1">21/02/2027</p>
-                </div>
-                <p className="text-xs text-amber-50 font-semibold mt-4 bg-white/15 px-3 py-1.5 rounded-lg inline-block w-fit">
-                  30 questões • 3h • Mín. 60%
-                </p>
-              </div>
+        {/* Card 2 — Laranja: Prova Objetiva */}
+        <div className="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-5 shadow-md flex flex-col items-center justify-between text-center gap-3 min-h-[165px]">
+          <span className="text-sm font-bold uppercase tracking-wider text-amber-100">
+            Prova Objetiva
+          </span>
+          <p className="text-3xl sm:text-4xl font-extrabold leading-tight">
+            21/02/2027
+          </p>
+          <span className="inline-block bg-white/20 backdrop-blur-sm text-white font-bold text-sm px-4 py-2 rounded-xl">
+            30 questões • 3h • Mín. 60%
+          </span>
+        </div>
 
-              <div className="bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between items-center text-center">
-                <div>
-                  <p className="text-xs text-purple-100 font-semibold uppercase tracking-wide">Taxas de Inscrição</p>
-                  <div className="mt-2 space-y-1 text-sm font-bold">
-                    <p>Fundamental: <span className="text-amber-200">R$ 100,00</span></p>
-                    <p>Médio / Técnico: <span className="text-amber-200">R$ 120,00</span></p>
-                    <p>Superior: <span className="text-amber-200">R$ 150,00</span></p>
-                  </div>
-                </div>
-              </div>
+        {/* Card 3 — Roxo: Taxas de Inscrição */}
+        <div className="bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white rounded-2xl p-5 shadow-md flex flex-col items-center justify-between text-center gap-2 min-h-[165px]">
+          <span className="text-sm font-bold uppercase tracking-wider text-purple-100">
+            Taxas de Inscrição
+          </span>
+          <div className="space-y-1 text-base sm:text-lg font-bold leading-snug">
+            <p>
+              Fundamental: <span className="text-amber-300 font-extrabold">R$ 100,00</span>
+            </p>
+            <p>
+              Médio / Técnico: <span className="text-amber-300 font-extrabold">R$ 120,00</span>
+            </p>
+            <p>
+              Superior: <span className="text-amber-300 font-extrabold">R$ 150,00</span>
+            </p>
+          </div>
+        </div>
 
-              <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between items-center text-center">
-                <div>
-                  <p className="text-xs text-emerald-100 font-semibold uppercase tracking-wide">Banca Organizadora</p>
-                  <p className="text-lg font-extrabold mt-1">Univ. Patativa do Assaré (UPA)</p>
-                </div>
-                <a
-                  href={INFO_EDITAL.siteBanca}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 mt-4 px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white hover:text-emerald-700 text-white font-bold text-xs transition"
-                >
-                  Acessar portal oficial <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
+        {/* Card 4 — Verde: Banca Organizadora */}
+        <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-md flex flex-col items-center justify-between text-center gap-3 min-h-[165px]">
+          <span className="text-sm font-bold uppercase tracking-wider text-emerald-100">
+            Banca Organizadora
+          </span>
+          <p className="text-xl sm:text-2xl font-extrabold leading-tight">
+            Univ. Patativa do Assaré (UPA)
+          </p>
+          <a
+            href="https://candidato.selecoesupa.com/login"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-white/20 hover:bg-white/30 text-white font-bold text-sm sm:text-base px-5 py-2.5 rounded-xl transition hover:scale-105"
+          >
+            <span>Acessar portal oficial</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
+      </div>
 
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
               <div className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
