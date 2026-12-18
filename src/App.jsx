@@ -1140,17 +1140,22 @@ export default function App() {
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <select
-                  value={cargoId}
-                  onChange={(e) => setCargoId(e.target.value)}
-                  className="w-full sm:w-96 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500"
-                >
-                  {CARGOS_CONTEUDOS.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.cargo} ({c.nivel} • {c.area})
-                    </option>
-                  ))}
-                </select>
+                <div className="flex flex-col gap-1.5 w-full sm:w-96">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+              👇 Clique aqui para escolher seu cargo:
+            </span>
+            <select
+              value={cargoId}
+              onChange={(e) => setCargoId(e.target.value)}
+              className="w-full px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-500 text-slate-900 text-sm font-bold shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"
+            >
+              {CARGOS_CONTEUDOS.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.cargo} ({c.nivel} • {c.area})
+                </option>
+              ))}
+            </select>
+          </div>
 
                 <div className="w-full sm:w-52 shrink-0">
                   <div className="flex justify-between text-xs mb-1">
