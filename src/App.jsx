@@ -1261,6 +1261,51 @@ export default function App() {
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
                 Seleção de portais gratuitos, leis oficiais, provas anteriores da banca UPA e simulados organizados por disciplina.
               </p>
+            {/* ================= APOSTILAS EM PDF PARA DOWNLOAD ================= */}
+          <div className="mt-8">
+            <h3 className="text-lg font-extrabold text-slate-800 mb-3">
+              Apostilas em PDF para Download
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                {
+                  titulo: 'Aulão de Raciocínio Lógico',
+                  desc: 'Conteúdo e resoluções comentadas (1,2 MB).',
+                  arquivo: '/apostilas/raciocinio-logico.pdf'
+                },
+                {
+                  titulo: 'Matemática Básica',
+                  desc: 'Fundamentos essenciais para a prova (483 KB).',
+                  arquivo: '/apostilas/mtmbasica.pdf'
+                },
+                {
+                  titulo: 'Questões de Português',
+                  desc: 'Caderno de questões de concurso (953 KB).',
+                  arquivo: '/apostilas/portugues.pdf'
+                }
+              ].map((apostila) => (
+                <a
+                  key={apostila.titulo}
+                  href={apostila.arquivo}
+                  download
+                  className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-blue-400 transition flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <h4 className="font-bold text-slate-800 text-sm sm:text-base">
+                      {apostila.titulo}
+                    </h4>
+                    <p className="text-xs text-slate-500 mt-1">
+                      {apostila.desc}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                    Baixar PDF
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+            
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
