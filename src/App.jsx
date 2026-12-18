@@ -653,14 +653,14 @@ export default function App() {
             />
             <div className="leading-tight">
               <h1
-                className="text-xl sm:text-2xl xl:text-3xl tracking-wide text-white whitespace-nowrap leading-none"
-                style={{
-                  fontFamily: "'Lobster', cursive",
-                  textShadow: '1px 1px 0px rgba(15, 23, 42, 0.5)'
-                }}
-              >
-                Aprova <span className="text-amber-300">Quiterianópolis</span>
-              </h1>
+             className="text-4xl sm:text-5xl xl:text-6xl font-normal tracking-wide text-white whitespace-nowrap leading-none py-1"
+             style={{
+               fontFamily: "'Great Vibes', cursive",
+               textShadow: '2px 2px 4px rgba(15, 23, 42, 0.45)'
+             }}
+           >
+             Aprova <span className="text-amber-300">Quiterianópolis</span>
+           </h1>
               <p className="text-[11px] font-medium text-blue-100 mt-0.5 whitespace-nowrap">
                 Edital nº 001/2026 - Retificado (Aditivo nº 01/2026) • Banca UPA
               </p>
