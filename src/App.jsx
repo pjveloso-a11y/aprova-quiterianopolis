@@ -992,6 +992,25 @@ export default function App() {
         </div>
       </div>
 
+            {/* ================= BOTÃO DOWNLOAD DO EDITAL EM PDF ================= */}
+      <div className="bg-gradient-to-r from-indigo-700 via-blue-700 to-blue-600 rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="text-center sm:text-left">
+          <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
+            Documento Oficial • Edital nº 001/2026
+          </p>
+          <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5">
+            Edital Completo em PDF (Retificado — Banca UPA)
+          </h3>
+        </div>
+        <a
+          href="/edital-001-2026.pdf"
+          download
+          className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm sm:text-base px-6 py-3 rounded-xl shadow transition hover:scale-105 shrink-0"
+        >
+          <span>📄 Baixar Edital em PDF</span>
+        </a>
+      </div>
+            
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
               <div className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 <div className="px-5 py-4 bg-gradient-to-r from-indigo-700 to-blue-600 text-white flex items-center gap-2">
