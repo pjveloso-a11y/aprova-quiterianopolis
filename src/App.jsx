@@ -150,6 +150,182 @@ const QUESTOES = [
     ],
     correta: 1,
     comentario: 'A crase ocorre antes de palavra feminina determinada ("a diretora") exigida pelo verbo "entregar" (entregar algo a alguém). Não ocorre crase antes de verbo.'
+  },
+  {
+    id: 4,
+    disciplina: 'Edital 001/2026',
+    enunciado: 'Qual é a banca organizadora responsável pelo Concurso Público nº 001/2026 de Quiterianópolis?',
+    alternativas: [
+      'IDECAN',
+      'FUNECE / CEV',
+      'Universidade Patativa do Assaré (UPA)',
+      'CONSULPAM'
+    ],
+    correta: 2,
+    comentario: 'Conforme o edital, a banca organizadora é a Universidade Patativa do Assaré (UPA).'
+  },
+  {
+    id: 5,
+    disciplina: 'Edital 001/2026',
+    enunciado: 'Em relação à 2ª Etapa (Prova de Títulos), assinale a alternativa CORRETA:',
+    alternativas: [
+      'Aplica-se a todos os níveis de escolaridade (Fundamental, Médio e Superior).',
+      'Aplica-se somente aos cargos de Nível Superior, com pontuação máxima de 4,00 pontos.',
+      'Os títulos devem ser enviados exclusivamente por e-mail.',
+      'Certificados de 40h valem 1,00 ponto cada.'
+    ],
+    correta: 1,
+    comentario: 'A Prova de Títulos é apenas para cargos de Nível Superior, vale no máximo 4,00 pontos e tem entrega presencial marcada para 22 e 23/03/2027.'
+  },
+  {
+    id: 6,
+    disciplina: 'Edital 001/2026',
+    enunciado: 'Qual é o primeiro critério de desempate previsto no concurso de Quiterianópolis?',
+    alternativas: [
+      'Maior nota em Língua Portuguesa.',
+      'Maior nota em Matemática.',
+      'Maior nota em Conhecimentos Específicos.',
+      'Menor número de inscrição.'
+    ],
+    correta: 2,
+    comentario: 'O 1º critério de desempate é a maior nota em Conhecimentos Específicos; o 2º é maior nota em Língua Portuguesa; o 3º é a idade mais elevada.'
+  },
+  {
+    id: 7,
+    disciplina: 'Língua Portuguesa',
+    enunciado: 'Assinale a alternativa em que a concordância verbal está CORRETA:',
+    alternativas: [
+      'Fazem dois meses que saiu o edital.',
+      'Houveram muitas dúvidas sobre a inscrição.',
+      'Faz dois meses que saiu o edital.',
+      'Existe muitos candidatos inscritos.'
+    ],
+    correta: 2,
+    comentario: 'Os verbos "fazer" (indicando tempo decorrido) e "haver" (no sentido de existir) são impessoais e ficam sempre no singular.'
+  },
+  {
+    id: 8,
+    disciplina: 'Língua Portuguesa',
+    enunciado: 'Na frase "Os candidatos, embora cansados, continuaram estudando", a palavra destacada "embora" indica ideia de:',
+    alternativas: ['Causa', 'Concessão', 'Finalidade', 'Tempo'],
+    correta: 1,
+    comentario: '"Embora" é uma conjunção subordinativa concessiva, pois indica um fato contrário ao esperado (mesmo cansados, continuaram estudando).'
+  },
+  {
+    id: 9,
+    disciplina: 'Língua Portuguesa',
+    enunciado: 'Assinale a opção em que todas as palavras estão escritas CORRETAMENTE:',
+    alternativas: [
+      'Excessão, previlégio e pesquiza.',
+      'Exceção, privilégio e pesquisa.',
+      'Exceção, previlégio e pesquisa.',
+      'Excessão, privilégio e pesquiza.'
+    ],
+    correta: 1,
+    comentario: 'A grafia correta segundo a norma culta é: exceção (com ç), privilégio (com pri) e pesquisa (com s).'
+  },
+  {
+    id: 10,
+    disciplina: 'Matemática',
+    enunciado: 'Uma taxa de inscrição de R$ 150,00 sofreu um desconto de 20%. Qual é o novo valor a pagar?',
+    alternativas: ['R$ 110,00', 'R$ 120,00', 'R$ 125,00', 'R$ 130,00'],
+    correta: 1,
+    comentario: '20% de 150 = 0,20 × 150 = 30. Subtraindo o desconto: 150 − 30 = R$ 120,00.'
+  },
+  {
+    id: 11,
+    disciplina: 'Matemática',
+    enunciado: 'Se 3 servidores analisam 12 processos em 1 hora, quantos processos 5 servidores analisam no mesmo ritmo em 1 hora?',
+    alternativas: ['15 processos', '18 processos', '20 processos', '24 processos'],
+    correta: 2,
+    comentario: 'Cada servidor analisa 12 ÷ 3 = 4 processos por hora. Logo, 5 servidores analisam 5 × 4 = 20 processos.'
+  },
+  {
+    id: 12,
+    disciplina: 'Matemática',
+    enunciado: 'Qual é o valor de x na equação: 3x − 5 = 16?',
+    alternativas: ['5', '6', '7', '8'],
+    correta: 2,
+    comentario: 'Somando 5 nos dois lados: 3x = 21. Dividindo por 3: x = 7.'
+  },
+  {
+    id: 13,
+    disciplina: 'Raciocínio Lógico',
+    enunciado: 'Qual é o próximo número da sequência lógica: 2, 6, 12, 20, 30, ___?',
+    alternativas: ['36', '40', '42', '48'],
+    correta: 2,
+    comentario: 'As diferenças aumentam de 2 em 2: +4, +6, +8, +10. A próxima diferença é +12, então 30 + 12 = 42.'
+  },
+  {
+    id: 14,
+    disciplina: 'Informática',
+    enunciado: 'No Windows, qual atalho de teclado é usado para copiar um arquivo ou texto selecionado?',
+    alternativas: ['Ctrl + V', 'Ctrl + X', 'Ctrl + C', 'Ctrl + Z'],
+    correta: 2,
+    comentario: 'Ctrl + C copia, Ctrl + V cola, Ctrl + X recorta e Ctrl + Z desfaz a última ação.'
+  },
+  {
+    id: 15,
+    disciplina: 'Informática',
+    enunciado: 'No Microsoft Excel (em português), qual fórmula soma automaticamente os valores das células de A1 até A10?',
+    alternativas: ['=TOTAL(A1:A10)', '=SOMA(A1:A10)', '=SOMAR(A1-A10)', '=ADD(A1:A10)'],
+    correta: 1,
+    comentario: 'Em português, a função correta é =SOMA(A1:A10), usando dois pontos (:) para indicar o intervalo.'
+  },
+  {
+    id: 16,
+    disciplina: 'Administração Pública',
+    enunciado: 'Quais são os 5 princípios expressos da Administração Pública no art. 37 da Constituição Federal de 1988?',
+    alternativas: [
+      'Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência.',
+      'Legalidade, Liberdade, Moralidade, Probidade e Economia.',
+      'Licitude, Igualdade, Moralidade, Publicidade e Eficácia.',
+      'Legalidade, Impessoalidade, Motivação, Publicidade e Eficiência.'
+    ],
+    correta: 0,
+    comentario: 'São os princípios do famoso macete LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência.'
+  },
+  {
+    id: 17,
+    disciplina: 'Licitações (Lei 14.133/21)',
+    enunciado: 'De acordo com a Nova Lei de Licitações e Contratos (Lei nº 14.133/2021), qual das opções abaixo NÃO é mais uma modalidade de licitação?',
+    alternativas: ['Pregão', 'Concorrência', 'Carta-Convite', 'Diálogo Competitivo'],
+    correta: 2,
+    comentario: 'A Lei nº 14.133/2021 extinguiu as modalidades Tomada de Preços e Convite (Carta-Convite), mantendo Pregão, Concorrência, Concurso, Leilão e Diálogo Competitivo.'
+  },
+  {
+    id: 18,
+    disciplina: 'Saúde Pública (SUS)',
+    enunciado: 'Qual princípio do SUS garante o atendimento a todos os cidadãos brasileiros, sem discriminação?',
+    alternativas: ['Integralidade', 'Universalidade', 'Equidade', 'Descentralização'],
+    correta: 1,
+    comentario: 'A Universalidade determina que a saúde é um direito de todos e dever do Estado, sem qualquer tipo de discriminação.'
+  },
+  {
+    id: 19,
+    disciplina: 'Educação (LDB)',
+    enunciado: 'Segundo a LDB (Lei nº 9.394/1996), a educação básica obrigatória e gratuita no Brasil abrange a faixa etária de:',
+    alternativas: [
+      '0 a 14 anos',
+      '4 a 17 anos',
+      '6 a 14 anos',
+      '6 a 18 anos'
+    ],
+    correta: 1,
+    comentario: 'Conforme o art. 4º da LDB, a educação básica obrigatória e gratuita é assegurada dos 4 aos 17 anos de idade (pré-escola, ensino fundamental e ensino médio).'
+  },
+  {
+    id: 20,
+    disciplina: 'Conhecimentos Gerais',
+    enunciado: 'Na organização administrativa municipal brasileira, qual poder é responsável por fiscalizar as contas do Prefeito e elaborar leis municipais?',
+    alternativas: [
+      'Poder Judiciário Municipal',
+      'Câmara Municipal (Poder Legislativo)',
+      'Ministério Público Estadual',
+      'Conselho Tutelar'
+    ],
+    correta: 1,
+    comentario: 'O município possui Poder Executivo (Prefeito) e Poder Legislativo (Câmara Municipal de Vereadores), que legisla e fiscaliza o Executivo.'
   }
 ];
 
