@@ -1262,10 +1262,18 @@ export default function App() {
                 Seleção de portais gratuitos, leis oficiais, provas anteriores da banca UPA e simulados organizados por disciplina.
               </p>
             {/* ================= APOSTILAS EM PDF PARA DOWNLOAD ================= */}
-          <div className="mt-8">
-            <h3 className="text-lg font-extrabold text-slate-800 mb-3">
-              Apostilas em PDF para Download
-            </h3>
+          <div className="mt-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 rounded-2xl p-5 sm:p-6 shadow-md">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-300 px-2.5 py-0.5 rounded-full mb-1.5">
+                  Material Gratuito • Download Direto
+                </span>
+                <h3 className="text-lg sm:text-xl font-extrabold text-white">
+                  Apostilas em PDF para Download
+                </h3>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {[
                 {
@@ -1288,7 +1296,7 @@ export default function App() {
                   key={apostila.titulo}
                   href={apostila.arquivo}
                   download
-                  className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-blue-400 transition flex flex-col justify-between gap-3"
+                  className="bg-white/95 hover:bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition hover:-translate-y-0.5 flex flex-col justify-between gap-3"
                 >
                   <div>
                     <h4 className="font-bold text-slate-800 text-sm sm:text-base">
@@ -1298,7 +1306,7 @@ export default function App() {
                       {apostila.desc}
                     </p>
                   </div>
-                  <span className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                  <span className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-extrabold shadow-sm transition">
                     Baixar PDF
                   </span>
                 </a>
