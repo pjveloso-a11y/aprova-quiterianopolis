@@ -413,10 +413,14 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'Toda Matéria — Gramática e Interpretação', url: 'https://www.todamateria.com.br/lingua-portuguesa/' },
       { titulo: 'Português.com.br — Dicas e Aulas', url: 'https://www.portugues.com.br/' },
-      { titulo: 'Só Português — Exercícios e Resumos', url: 'https://www.soportugues.com.br/' }
+      { titulo: 'Só Português — Exercícios e Resumos', url: 'https://www.soportugues.com.br/' },
+      { titulo: 'Norma Culta — Gramática Online', url: 'https://www.normaculta.com.br/' },
+{ titulo: 'Brasil Escola — Língua Portuguesa', url: 'https://brasilescola.uol.com.br/portugues' }
     ],
     simulados: [
       { titulo: 'QConcursos — Questões de Português', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/portugues-lingua-portuguesa' },
+      { titulo: 'TEC Concursos — Questões de Português', url: 'https://www.tecconcursos.com.br/questoes/materias/lingua-portuguesa' },
+{ titulo: 'Estratégia Questões — Língua Portuguesa', url: 'https://concursos.estrategia.com/questoes/' }
       { titulo: 'PCI Concursos — Simulados de Português', url: 'https://www.pciconcursos.com.br/simulados/lingua-portuguesa' },
       { titulo: 'Gran Questões — Português para Concursos', url: 'https://questoes.grancursosonline.com.br/' }
     ]
@@ -429,11 +433,15 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'Toda Matéria — Matemática Completa', url: 'https://www.todamateria.com.br/matematica/' },
       { titulo: 'Khan Academy — Vídeo-aulas Gratuitas', url: 'https://pt.khanacademy.org/math' },
-      { titulo: 'Só Matemática — Conteúdo Passo a Passo', url: 'https://www.somatematica.com.br/' }
+      { titulo: 'Só Matemática — Conteúdo Passo a Passo', url: 'https://www.somatematica.com.br/' },
+      { titulo: 'Mundo Educação — Matemática', url: 'https://mundoeducacao.uol.com.br/matematica' },
+{ titulo: 'Brasil Escola — Matemática', url: 'https://brasilescola.uol.com.br/matematica' }
     ],
     simulados: [
       { titulo: 'QConcursos — Matemática e Raciocínio Lógico', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/matematica-raciocinio-logico' },
       { titulo: 'PCI Concursos — Simulados de Matemática', url: 'https://www.pciconcursos.com.br/simulados/matematica' },
+      { titulo: 'TEC Concursos — Matemática e RLM', url: 'https://www.tecconcursos.com.br/questoes/materias/matematica' },
+{ titulo: 'Estratégia Questões — Matemática e RLM', url: 'https://concursos.estrategia.com/questoes/' }
       { titulo: 'Gran Questões — Matemática e Lógica', url: 'https://questoes.grancursosonline.com.br/' }
     ]
   },
@@ -445,12 +453,16 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'IBGE Cidades — Quiterianópolis (CE)', url: 'https://cidades.ibge.gov.br/brasil/ce/quiterianopolis/panorama' },
       { titulo: 'Prefeitura de Quiterianópolis — Portal Oficial', url: 'https://www.quiterianopolis.ce.gov.br/' },
-      { titulo: 'Governo do Estado do Ceará — Notícias e Dados', url: 'https://www.ceara.gov.br/' }
+      { titulo: 'Governo do Estado do Ceará — Notícias e Dados', url: 'https://www.ceara.gov.br/' },
+      { titulo: 'Wikipédia — História e Geografia de Quiterianópolis', url: 'https://pt.wikipedia.org/wiki/Quiterian%C3%B3polis' },
+{ titulo: 'IPECE — Perfil Municipal (Ceará)', url: 'https://www.ipece.ce.gov.br/' }
     ],
     simulados: [
       { titulo: 'QConcursos — Atualidades e Conhec. Gerais', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/atualidades' },
       { titulo: 'PCI Concursos — Simulados Conhec. Gerais', url: 'https://www.pciconcursos.com.br/simulados/conhecimentos-gerais' },
-      { titulo: 'Gran Questões — Conhecimentos Gerais e Atualidades', url: 'https://questoes.grancursosonline.com.br/' }
+      { titulo: 'Gran Questões — Conhecimentos Gerais e Atualidades', url: 'https://questoes.grancursosonline.com.br/' },
+      { titulo: 'TEC Concursos — Atualidades e Conhec. Gerais', url: 'https://www.tecconcursos.com.br/questoes' },
+{ titulo: 'Estratégia Questões — Atualidades', url: 'https://concursos.estrategia.com/questoes/' }
     ]
   },
   {
@@ -461,12 +473,16 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'Fundação Bradesco — Cursos Gratuitos de TI', url: 'https://www.ev.org.br/' },
       { titulo: 'Suporte Microsoft — Guias de Word e Excel', url: 'https://support.microsoft.com/pt-br/office' },
-      { titulo: 'CERT.br — Cartilha de Segurança para Internet', url: 'https://cartilha.cert.br/' }
+      { titulo: 'CERT.br — Cartilha de Segurança para Internet', url: 'https://cartilha.cert.br/' },
+      { titulo: 'Curso em Vídeo — Cursos Gratuitos de TI', url: 'https://www.cursoemvideo.com/' },
+{ titulo: 'Canaltech — Tutoriais e Tecnologia', url: 'https://canaltech.com.br/' }
     ],
     simulados: [
       { titulo: 'QConcursos — Questões de Informática', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/informatica' },
       { titulo: 'PCI Concursos — Simulados de Informática', url: 'https://www.pciconcursos.com.br/simulados/informatica' },
-      { titulo: 'Gran Questões — Informática e Redes', url: 'https://questoes.grancursosonline.com.br/' }
+      { titulo: 'Gran Questões — Informática e Redes', url: 'https://questoes.grancursosonline.com.br/' },
+      { titulo: 'TEC Concursos — Questões de Informática', url: 'https://www.tecconcursos.com.br/questoes/materias/informatica' },
+{ titulo: 'Estratégia Questões — Informática', url: 'https://concursos.estrategia.com/questoes/' }
     ]
   },
   {
@@ -477,12 +493,16 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'Planalto — Lei nº 14.133/2021 (Licitações)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm' },
       { titulo: 'Planalto — Código Tributário Nacional (CTN)', url: 'https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm' },
-      { titulo: 'Planalto — Lei de Responsabilidade Fiscal (LC 101/00)', url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm' }
+      { titulo: 'Planalto — Lei de Responsabilidade Fiscal (LC 101/00)', url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm' },
+      { titulo: 'Planalto — Constituição Federal de 1988', url: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm' },
+{ titulo: 'Planalto — Lei nº 4.320/1964 (Finanças Públicas)', url: 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm' }
     ],
     simulados: [
       { titulo: 'QConcursos — Direito Administrativo', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/direito-direito-administrativo' },
       { titulo: 'QConcursos — Direito Tributário', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/direito-direito-tributario' },
-      { titulo: 'Gran Questões — Controle Interno e Tributos', url: 'https://questoes.grancursosonline.com.br/' }
+      { titulo: 'Gran Questões — Controle Interno e Tributos', url: 'https://questoes.grancursosonline.com.br/' },
+      { titulo: 'TEC Concursos — Direito Administrativo', url: 'https://www.tecconcursos.com.br/questoes/materias/direito-administrativo' },
+{ titulo: 'PCI Concursos — Simulados Direito Adm. e Tributário', url: 'https://www.pciconcursos.com.br/simulados/' }
     ]
   },
   {
@@ -493,12 +513,16 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'Planalto — LDB (Lei nº 9.394/1996)', url: 'https://www.planalto.gov.br/ccivil_03/leis/l9394.htm' },
       { titulo: 'MEC — Portal da BNCC Oficial', url: 'https://basenacionalcomum.mec.gov.br/' },
-      { titulo: 'Nova Escola — Planos e Conhec. Pedagógicos', url: 'https://novaescola.org.br/' }
+      { titulo: 'Nova Escola — Planos e Conhec. Pedagógicos', url: 'https://novaescola.org.br/' },
+      { titulo: 'Planalto — ECA (Lei nº 8.069/1990)', url: 'https://www.planalto.gov.br/ccivil_03/leis/l8069.htm' },
+{ titulo: 'MEC — Portal do Ministério da Educação', url: 'https://www.gov.br/mec/pt-br' }
     ],
     simulados: [
       { titulo: 'QConcursos — Questões de Pedagogia', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/pedagogia' },
       { titulo: 'PCI Concursos — Simulados Pedagógicos', url: 'https://www.pciconcursos.com.br/simulados/conhecimentos-pedagogicos' },
-      { titulo: 'Gran Questões — Pedagogia e LDB', url: 'https://questoes.grancursosonline.com.br/' }
+      { titulo: 'Gran Questões — Pedagogia e LDB', url: 'https://questoes.grancursosonline.com.br/' },
+      { titulo: 'TEC Concursos — Questões de Pedagogia', url: 'https://www.tecconcursos.com.br/questoes/materias/pedagogia' },
+{ titulo: 'Estratégia Questões — Educação e LDB', url: 'https://concursos.estrategia.com/questoes/' }
     ]
   },
   {
@@ -509,12 +533,16 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'Planalto — Lei nº 8.080/1990 (SUS)', url: 'https://www.planalto.gov.br/ccivil_03/leis/l8080.htm' },
       { titulo: 'Planalto — Lei nº 8.142/1990', url: 'https://www.planalto.gov.br/ccivil_03/leis/l8142.htm' },
-      { titulo: 'UNA-SUS — Cursos Gratuitos em Saúde Pública', url: 'https://www.unasus.gov.br/' }
+      { titulo: 'UNA-SUS — Cursos Gratuitos em Saúde Pública', url: 'https://www.unasus.gov.br/' },
+      { titulo: 'Ministério da Saúde — Portal Oficial', url: 'https://www.gov.br/saude/pt-br' },
+{ titulo: 'Planalto — Decreto nº 7.508/2011 (Regulamentação do SUS)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/decreto/d7508.htm' }
     ],
     simulados: [
       { titulo: 'QConcursos — Saúde Pública / SUS', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/medicina-saude-publica' },
       { titulo: 'PCI Concursos — Simulados de SUS', url: 'https://www.pciconcursos.com.br/simulados/saude-publica' },
-      { titulo: 'Gran Questões — Legislação do SUS', url: 'https://questoes.grancursosonline.com.br/' }
+      { titulo: 'Gran Questões — Legislação do SUS', url: 'https://questoes.grancursosonline.com.br/' },
+      { titulo: 'TEC Concursos — Saúde Pública e SUS', url: 'https://www.tecconcursos.com.br/questoes/materias/saude-publica' },
+{ titulo: 'Estratégia Questões — Saúde Pública', url: 'https://concursos.estrategia.com/questoes/' }
     ]
   },
   {
@@ -525,12 +553,16 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'Ministério da Saúde — Saúde Bucal e Farmácia', url: 'https://www.gov.br/saude/pt-br' },
       { titulo: 'FNDE — Alimentação Escolar (PNAE)', url: 'https://www.gov.br/fnde/pt-br/acesso-a-informacao/acoes-e-programas/programas/pnae' },
-      { titulo: 'ANVISA — Manuais e Legislação Sanitária', url: 'https://www.gov.br/anvisa/pt-br' }
+      { titulo: 'ANVISA — Manuais e Legislação Sanitária', url: 'https://www.gov.br/anvisa/pt-br' },
+      { titulo: 'BVS — Biblioteca Virtual em Saúde', url: 'https://bvsalud.org/' },
+{ titulo: 'SciELO — Artigos Científicos em Saúde', url: 'https://www.scielo.br/' }
     ],
     simulados: [
       { titulo: 'QConcursos — Odontologia', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/odontologia' },
       { titulo: 'QConcursos — Farmácia', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/farmacia' },
-      { titulo: 'QConcursos — Nutrição', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/nutricao' }
+      { titulo: 'QConcursos — Nutrição', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/nutricao' },
+      { titulo: 'Gran Questões — Odontologia, Farmácia e Nutrição', url: 'https://questoes.grancursosonline.com.br/' },
+{ titulo: 'PCI Concursos — Simulados Área da Saúde', url: 'https://www.pciconcursos.com.br/simulados/' }
     ]
   },
   {
@@ -541,12 +573,16 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'Planalto — LOAS (Lei nº 8.742/1993)', url: 'https://www.planalto.gov.br/ccivil_03/leis/l8742.htm' },
       { titulo: 'Planalto — ECA (Lei nº 8.069/1990)', url: 'https://www.planalto.gov.br/ccivil_03/leis/l8069.htm' },
-      { titulo: 'CFP — Resoluções e Código de Ética (Psicologia)', url: 'https://site.cfp.org.br/' }
+      { titulo: 'CFP — Resoluções e Código de Ética (Psicologia)', url: 'https://site.cfp.org.br/' },
+      { titulo: 'CFESS — Conselho Federal de Serviço Social', url: 'https://www.cfess.org.br/' },
+{ titulo: 'CFFa — Conselho Federal de Fonoaudiologia', url: 'https://www.fonoaudiologia.org.br/' }
     ],
     simulados: [
       { titulo: 'QConcursos — Psicologia', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/psicologia' },
       { titulo: 'QConcursos — Serviço Social', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/servico-social' },
-      { titulo: 'QConcursos — Fonoaudiologia', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/fonoaudiologia' }
+      { titulo: 'QConcursos — Fonoaudiologia', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/fonoaudiologia' },
+      { titulo: 'Gran Questões — Psicologia e Serviço Social', url: 'https://questoes.grancursosonline.com.br/' },
+{ titulo: 'TEC Concursos — Psicologia e Assistência Social', url: 'https://www.tecconcursos.com.br/questoes' }
     ]
   },
   {
@@ -557,12 +593,16 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'Planalto — Código Florestal (Lei nº 12.651/2012)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm' },
       { titulo: 'EMBRAPA — Conteúdos e Pesquisas Agrícolas', url: 'https://www.embrapa.br/' },
-      { titulo: 'MMA — Política Nacional do Meio Ambiente', url: 'https://www.gov.br/mma/pt-br' }
+      { titulo: 'MMA — Política Nacional do Meio Ambiente', url: 'https://www.gov.br/mma/pt-br' },
+      { titulo: 'IBAMA — Portal Oficial e Normas Ambientais', url: 'https://www.gov.br/ibama/pt-br' },
+{ titulo: 'Planalto — Lei de Crimes Ambientais (Lei nº 9.605/1998)', url: 'https://www.planalto.gov.br/ccivil_03/leis/l9605.htm' }
     ],
     simulados: [
       { titulo: 'QConcursos — Engenharia Florestal e Ambiental', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/meio-ambiente' },
       { titulo: 'QConcursos — Medicina Veterinária', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/medicina-veterinaria' },
-      { titulo: 'Gran Questões — Meio Ambiente e Agronomia', url: 'https://questoes.grancursosonline.com.br/' }
+      { titulo: 'Gran Questões — Meio Ambiente e Agronomia', url: 'https://questoes.grancursosonline.com.br/' },
+      { titulo: 'TEC Concursos — Meio Ambiente e Agronomia', url: 'https://www.tecconcursos.com.br/questoes' },
+{ titulo: 'Estratégia Questões — Meio Ambiente e Veterinária', url: 'https://concursos.estrategia.com/questoes/' }
     ]
   },
   {
@@ -573,12 +613,16 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'IBGE — Manuais de Geociências e Topografia', url: 'https://www.ibge.gov.br/geociencias/' },
       { titulo: 'Planalto — Política de Resíduos Sólidos (Lei 12.305/10)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm' },
-      { titulo: 'Gov.br — Normas de Segurança no Trabalho (NRs)', url: 'https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/normas-regulamentadoras-nrs' }
+      { titulo: 'Gov.br — Normas de Segurança no Trabalho (NRs)', url: 'https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/normas-regulamentadoras-nrs' },
+      { titulo: 'IBGE — Manuais e Normas Técnicas de Geodésia', url: 'https://www.ibge.gov.br/geociencias/metodos-e-outros-documentos-de-referencia/normas.html' },
+{ titulo: 'Gov.br — Gestão de Resíduos Sólidos (MMA)', url: 'https://www.gov.br/mma/pt-br' }
     ],
     simulados: [
       { titulo: 'QConcursos — Topografia', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/engenharia-civil-topografia' },
       { titulo: 'PCI Concursos — Simulados Nível Fundamental', url: 'https://www.pciconcursos.com.br/simulados/' },
-      { titulo: 'Gran Questões — Nível Fundamental e Técnico', url: 'https://questoes.grancursosonline.com.br/' }
+      { titulo: 'Gran Questões — Nível Fundamental e Técnico', url: 'https://questoes.grancursosonline.com.br/' },
+      { titulo: 'TEC Concursos — Questões de Topografia e Engenharia', url: 'https://www.tecconcursos.com.br/questoes' },
+{ titulo: 'Estratégia Questões — Nível Fundamental e Técnico', url: 'https://concursos.estrategia.com/questoes/' }
     ]
   },
   {
@@ -589,12 +633,16 @@ const LINKS_ESTUDO_POR_AREA = [
     conteudos: [
       { titulo: 'Site Oficial — Univ. Patativa do Assaré', url: 'https://www.universidadepatativa.com.br' },
       { titulo: 'PCI Concursos — Provas Antigas (UPA)', url: 'https://www.pciconcursos.com.br/provas/universidade-patativa' },
-      { titulo: 'Área do Candidato — Login de Inscrições UPA', url: 'https://candidato.selecoesupa.com/login' }
+      { titulo: 'Área do Candidato — Login de Inscrições UPA', url: 'https://candidato.selecoesupa.com/login' },
+      { titulo: 'QConcursos — Provas e Editais da Banca UPA', url: 'https://www.qconcursos.com/questoes-de-concursos/provas' },
+{ titulo: 'Estratégia Concursos — Notícias e Concursos', url: 'https://www.estrategiaconcursos.com.br/' }
     ],
     simulados: [
       { titulo: 'QConcursos — Questões da Banca UPA', url: 'https://www.qconcursos.com/questoes-de-concursos/bancas/upa' },
       { titulo: 'PCI Concursos — Todos os Simulados', url: 'https://www.pciconcursos.com.br/simulados/' },
-      { titulo: 'Gran Questões — Simulados de Bancas Municipais', url: 'https://questoes.grancursosonline.com.br/' }
+      { titulo: 'Gran Questões — Simulados de Bancas Municipais', url: 'https://questoes.grancursosonline.com.br/' },
+      { titulo: 'TEC Concursos — Questões de Bancas Municipais', url: 'https://www.tecconcursos.com.br/questoes' },
+{ titulo: 'Estratégia Questões — Simulados para Concursos', url: 'https://concursos.estrategia.com/questoes/' }
     ]
   }
 ];
