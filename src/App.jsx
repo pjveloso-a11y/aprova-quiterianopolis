@@ -420,7 +420,7 @@ const LINKS_ESTUDO_POR_AREA = [
     simulados: [
       { titulo: 'QConcursos — Questões de Português', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/portugues-lingua-portuguesa' },
       { titulo: 'TEC Concursos — Questões de Português', url: 'https://www.tecconcursos.com.br/questoes/materias/lingua-portuguesa' },
-{ titulo: 'Estratégia Questões — Língua Portuguesa', url: 'https://concursos.estrategia.com/questoes/' }
+{ titulo: 'Estratégia Questões — Língua Portuguesa', url: 'https://concursos.estrategia.com/questoes/' },
       { titulo: 'PCI Concursos — Simulados de Português', url: 'https://www.pciconcursos.com.br/simulados/lingua-portuguesa' },
       { titulo: 'Gran Questões — Português para Concursos', url: 'https://questoes.grancursosonline.com.br/' }
     ]
@@ -441,7 +441,7 @@ const LINKS_ESTUDO_POR_AREA = [
       { titulo: 'QConcursos — Matemática e Raciocínio Lógico', url: 'https://www.qconcursos.com/questoes-de-concursos/disciplinas/matematica-raciocinio-logico' },
       { titulo: 'PCI Concursos — Simulados de Matemática', url: 'https://www.pciconcursos.com.br/simulados/matematica' },
       { titulo: 'TEC Concursos — Matemática e RLM', url: 'https://www.tecconcursos.com.br/questoes/materias/matematica' },
-{ titulo: 'Estratégia Questões — Matemática e RLM', url: 'https://concursos.estrategia.com/questoes/' }
+{ titulo: 'Estratégia Questões — Matemática e RLM', url: 'https://concursos.estrategia.com/questoes/' },
       { titulo: 'Gran Questões — Matemática e Lógica', url: 'https://questoes.grancursosonline.com.br/' }
     ]
   },
