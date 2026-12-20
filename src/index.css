@@ -21,3 +21,17 @@ html {
     font-size: 18px;
   }
 }
+
+/* ===== NOVA PALETA APROVA QUITERIANÓPOLIS ===== */
+:root {
+  --cor-azul-institucional: #173B75; /* Cabeçalho, rodapé e títulos fortes */
+  --cor-azul-principal: #2563EB;     /* Botões e abas ativas */
+  --cor-azul-claro: #EAF1FF;         /* Detalhes suaves e fundos leves */
+  --cor-verde-sucesso: #0D9970;      /* Confirmações, acertos e WhatsApp */
+  --cor-amarelo-destaque: #F4B942;   /* Prazos, avisos e botão Inscrever-se */
+  --cor-fundo-geral: #F5F7FB;        /* Fundo da tela (cinza bem clarinho) */
+}
+
+body {
+  background-color: var(--cor-fundo-geral);
+}
