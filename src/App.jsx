@@ -1063,7 +1063,33 @@ export default function App() {
           <span>📄 Baixar Edital em PDF</span>
         </a>
       </div>
-            
+            {/* ================= CHECKLIST PARA O DIA DA PROVA ================= */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-6">
+        <div className="flex items-center gap-2 mb-3">
+          <span className="text-xl">✅</span>
+          <h3 className="text-base sm:text-lg font-extrabold text-slate-800">
+            Checklist para o Dia da Prova (21/02/2027)
+          </h3>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm text-slate-700">
+          <div className="flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <span className="text-emerald-600 font-bold">✓</span>
+            <span><strong>Documento oficial com foto</strong> (RG, CNH ou equivalente original)</span>
+          </div>
+          <div className="flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <span className="text-emerald-600 font-bold">✓</span>
+            <span><strong>Comprovante de inscrição</strong> (impresso ou salvo no celular)</span>
+          </div>
+          <div className="flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <span className="text-emerald-600 font-bold">✓</span>
+            <span><strong>Caneta esferográfica transparente</strong> (tinta azul ou preta)</span>
+          </div>
+          <div className="flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <span className="text-emerald-600 font-bold">✓</span>
+            <span><strong>Chegue com antecedência</strong> (confira o horário e local no cartão da banca)</span>
+          </div>
+        </div>
+      </div>
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
               <div className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 <div className="px-5 py-4 bg-gradient-to-r from-indigo-700 to-blue-600 text-white flex items-center gap-2">
