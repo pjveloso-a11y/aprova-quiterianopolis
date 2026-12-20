@@ -650,6 +650,12 @@ const LINKS_ESTUDO_POR_AREA = [
 // ================= COMPONENTE PRINCIPAL (LAYOUT V11 - FULL SCREEN DESKTOP) =================
 
 export default function App() {
+  // Conta quantos dias faltam para a prova (21/02/2027)
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  const dataProva = new Date(2027, 1, 21); // Mês 1 = Fevereiro (em programação começa do 0!)
+  const diferencaMs = dataProva - hoje;
+  const diasParaProva = Math.max(0, Math.ceil(diferencaMs / (1000 * 60 * 60 * 24)));
   const [aba, setAba] = useState('guia');
   const [buscaVaga, setBuscaVaga] = useState('');
   const [filtroNivel, setFiltroNivel] = useState('Todos');
@@ -999,6 +1005,11 @@ export default function App() {
           </p>
           <span className="inline-block bg-white/20 backdrop-blur-sm text-white font-bold text-sm px-5 py-2.5 rounded-xl">
             30 questões • 3h • Mín. 60%
+          <p className="text-sm font-extrabold bg-black/20 px-4 py-1 rounded-full shadow-sm">
+            {diasParaProva === 0
+              ? 'É hoje o grande dia!'
+              : `Faltam ${diasParaProva} ${diasParaProva === 1 ? 'dia' : 'dias'}`}
+          </p>
           </span>
         </div>
 
