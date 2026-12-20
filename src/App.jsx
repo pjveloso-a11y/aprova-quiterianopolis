@@ -1113,6 +1113,24 @@ export default function App() {
           <span>📲 Compartilhar no WhatsApp</span>
         </a>
       </div>
+      
+      {/* ================= QUADRO DE AVISOS E RETIFICAÇÕES ================= */}
+      <div className="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-4 sm:p-5 shadow-sm mb-6">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-xl">📢</span>
+          <h3 className="text-sm sm:text-base font-extrabold text-amber-900 uppercase tracking-wide">
+            Últimos Avisos & Retificações
+          </h3>
+        </div>
+        <ul className="space-y-1.5 text-xs sm:text-sm text-amber-900">
+          <li>
+            <strong>• Inscrições Abertas:</strong> Período oficial de 11/12/2026 a 10/01/2027 (boleto até 11/01/2027).
+          </li>
+          <li>
+            <strong>• Edital nº 001/2026:</strong> Acompanhe sempre o portal da banca UPA para eventuais retificações e locais de prova.
+          </li>
+        </ul>
+      </div>
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
               <div className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 <div className="px-5 py-4 bg-gradient-to-r from-indigo-700 to-blue-600 text-white flex items-center gap-2">
