@@ -1633,6 +1633,30 @@ export default function App() {
                 Próximo <ChevronRight className="w-4 h-4" />
               </button>
             </div>
+
+            {/* ================= ORIENTAÇÕES DOS FLASHCARDS ================= */}
+      <div className="max-w-2xl mx-auto mt-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div className="flex items-center gap-2 mb-3">
+          <span className="text-lg">💡</span>
+          <h3 className="text-sm font-extrabold text-amber-900 uppercase tracking-wide">
+            Como usar os Flashcards para memorizar mais rápido
+          </h3>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-amber-900">
+          <div className="bg-white/80 border border-amber-200 rounded-xl p-3">
+            <strong className="block text-amber-700 mb-1">1. Leia e pense</strong>
+            Tente responder à pergunta mentalmente ou em voz alta antes de virar o card.
+          </div>
+          <div className="bg-white/80 border border-amber-200 rounded-xl p-3">
+            <strong className="block text-amber-700 mb-1">2. Clique para virar</strong>
+            Toque ou clique em qualquer lugar do card laranja para revelar a resposta correta.
+          </div>
+          <div className="bg-white/80 border border-amber-200 rounded-xl p-3">
+            <strong className="block text-amber-700 mb-1">3. Avance e revise</strong>
+            Use os botões <strong>Anterior</strong> e <strong>Próximo</strong> para revisar todos os 12 cards do edital.
+          </div>
+        </div>
+      </div>
           </div>
         )}
 
