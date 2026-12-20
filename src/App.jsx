@@ -978,7 +978,7 @@ export default function App() {
               <span className="sm:hidden">Pix</span>
             </button>
             <a
-              href="https://www.universidadepatativa.com.br"
+              href="https://universidadepatativa.com.br/site/concurso-publico-prefeitura-municipal-de-quiterianopolis-ce-edital-001-2026/"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs shadow whitespace-nowrap transition hover:scale-105"
