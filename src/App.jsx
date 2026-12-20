@@ -1091,45 +1091,48 @@ export default function App() {
         </div>
       </div>
 
-      {/* ================= BOTÃO COMPARTILHAR NO WHATSAPP ================= */}
-      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 shadow-sm mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="text-center sm:text-left">
-          <h3 className="text-sm sm:text-base font-extrabold text-emerald-900">
-            Conhece alguém que vai fazer o concurso?
-          </h3>
-          <p className="text-xs sm:text-sm text-emerald-700 mt-0.5">
-            Compartilhe o Aprova Quiterianópolis nos seus grupos de estudo!
-          </p>
+     {/* ================= WHATSAPP + AVISOS (COMPACTO LADO A LADO) ================= */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-5">
+        {/* Bloco 1 — Compartilhar no WhatsApp */}
+        <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="text-center sm:text-left">
+            <h3 className="text-sm font-extrabold text-emerald-900">
+              Conhece alguém que vai fazer o concurso?
+            </h3>
+            <p className="text-xs text-emerald-700">
+              Compartilhe o Aprova Quiterianópolis nos seus grupos!
+            </p>
+          </div>
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(
+              'Olha esse site gratuito para estudar para o Concurso de Quiterianópolis (Edital 001/2026): ' +
+                window.location.href
+            )}`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-lg shadow-sm transition hover:scale-105 shrink-0"
+          >
+            <span>📲 Compartilhar</span>
+          </a>
         </div>
-        <a
-          href={`https://wa.me/?text=${encodeURIComponent(
-            'Olha esse site gratuito para estudar para o Concurso de Quiterianópolis (Edital 001/2026): ' +
-              window.location.href
-          )}`}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm px-6 py-3 rounded-xl shadow transition hover:scale-105 shrink-0"
-        >
-          <span>📲 Compartilhar no WhatsApp</span>
-        </a>
-      </div>
-      
-      {/* ================= QUADRO DE AVISOS E RETIFICAÇÕES ================= */}
-      <div className="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-4 sm:p-5 shadow-sm mb-6">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="text-xl">📢</span>
-          <h3 className="text-sm sm:text-base font-extrabold text-amber-900 uppercase tracking-wide">
-            Últimos Avisos & Retificações
-          </h3>
+
+        {/* Bloco 2 — Últimos Avisos & Retificações */}
+        <div className="bg-amber-50 border-l-4 border-amber-500 rounded-xl px-4 py-3 shadow-sm flex flex-col justify-center">
+          <div className="flex items-center gap-1.5 mb-1">
+            <span className="text-base">📢</span>
+            <h3 className="text-xs sm:text-sm font-extrabold text-amber-900 uppercase tracking-wide">
+              Últimos Avisos & Retificações
+            </h3>
+          </div>
+          <ul className="space-y-0.5 text-xs text-amber-900 leading-snug">
+            <li>
+              <strong>• Inscrições:</strong> 11/12/2026 a 10/01/2027 (boleto até 11/01/2027).
+            </li>
+            <li>
+              <strong>• Edital 001/2026:</strong> Acompanhe o portal da UPA para retificações.
+            </li>
+          </ul>
         </div>
-        <ul className="space-y-1.5 text-xs sm:text-sm text-amber-900">
-          <li>
-            <strong>• Inscrições Abertas:</strong> Período oficial de 11/12/2026 a 10/01/2027 (boleto até 11/01/2027).
-          </li>
-          <li>
-            <strong>• Edital nº 001/2026:</strong> Acompanhe sempre o portal da banca UPA para eventuais retificações e locais de prova.
-          </li>
-        </ul>
       </div>
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
               <div className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
