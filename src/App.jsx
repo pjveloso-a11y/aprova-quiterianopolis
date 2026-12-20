@@ -660,6 +660,55 @@ export default function App() {
   const [buscaVaga, setBuscaVaga] = useState('');
   const [filtroNivel, setFiltroNivel] = useState('Todos');
 
+// Controle do tutorial de boas-vindas (aparece só no primeiro acesso)
+  const [mostrarTutorial, setMostrarTutorial] = useState(false);
+  const [passoTutorial, setPassoTutorial] = useState(0);
+
+  const passosTutorial = [
+    {
+      icone: '👋',
+      titulo: 'Bem-vindo ao Aprova Quiterianópolis!',
+      texto:
+        'Preparamos este guia rápido de 1 minuto para você aproveitar ao máximo todos os recursos gratuitos do portal para o Edital nº 001/2026.',
+    },
+    {
+      icone: '📅',
+      titulo: 'Edital, Datas & Vagas',
+      texto:
+        'Na tela inicial você vê o cronograma oficial, a contagem regressiva para a prova, o download do edital em PDF, o checklist do dia da prova e os últimos avisos da banca.',
+    },
+    {
+      icone: '📋',
+      titulo: 'Edital Verticalizado',
+      texto:
+        'Escolha o seu cargo no seletor em destaque para acompanhar cada matéria do conteúdo programático e marcar o que já estudou.',
+    },
+    {
+      icone: '📚',
+      titulo: 'Links, Materiais & Apostilas',
+      texto:
+        'Acesse apostilas em PDF gratuitas e uma seleção de links de estudo e plataformas de questões organizados por área de conhecimento.',
+    },
+    {
+      icone: '🧠',
+      titulo: 'Simulados, Flashcards & Pomodoro',
+      texto:
+        'Teste seus conhecimentos com questões no estilo da banca, revise conceitos-chave nos flashcards e use o cronômetro Pomodoro para manter o foco nos estudos.',
+    },
+  ];
+
+  useEffect(() => {
+    const jaViuTutorial = localStorage.getItem('aprova_quiterianopolis_tutorial_v1');
+    if (!jaViuTutorial) {
+      setMostrarTutorial(true);
+    }
+  }, []);
+
+  const fecharTutorial = () => {
+    localStorage.setItem('aprova_quiterianopolis_tutorial_v1', 'true');
+    setMostrarTutorial(false);
+  };
+
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
@@ -1815,6 +1864,84 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* ================= MODAL FLUTUANTE DE TUTORIAL (1º ACESSO) ================= */}
+      {mostrarTutorial && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-7 text-center relative border border-slate-200 transition-all duration-300 scale-100">
+            {/* Botão discreto de fechar no canto superior */}
+            <button
+              onClick={fecharTutorial}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-sm font-bold px-2 py-1 rounded-lg hover:bg-slate-100 transition"
+              aria-label="Fechar tutorial"
+            >
+              ✕
+            </button>
+
+            {/* Ícone do passo atual com leve animação de flutuar */}
+            <div className="text-5xl mb-3 animate-bounce">
+              {passosTutorial[passoTutorial].icone}
+            </div>
+
+            {/* Indicador de progresso (bolinhas) */}
+            <div className="flex justify-center gap-1.5 mb-4">
+              {passosTutorial.map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === passoTutorial
+                      ? 'w-6 bg-blue-600'
+                      : 'w-2 bg-slate-200'
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* Título e texto explicativo */}
+            <h2 className="text-xl font-extrabold text-slate-800 mb-2">
+              {passosTutorial[passoTutorial].titulo}
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed mb-6">
+              {passosTutorial[passoTutorial].texto}
+            </p>
+
+            {/* Botões de navegação */}
+            <div className="flex items-center justify-between gap-3">
+              {passoTutorial > 0 ? (
+                <button
+                  onClick={() => setPassoTutorial((prev) => prev - 1)}
+                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold text-sm transition"
+                >
+                  ← Voltar
+                </button>
+              ) : (
+                <button
+                  onClick={fecharTutorial}
+                  className="px-4 py-2.5 rounded-xl text-slate-400 hover:text-slate-600 font-semibold text-sm transition"
+                >
+                  Pular tutorial
+                </button>
+              )}
+
+              {passoTutorial < passosTutorial.length - 1 ? (
+                <button
+                  onClick={() => setPassoTutorial((prev) => prev + 1)}
+                  className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition hover:scale-105"
+                >
+                  Próximo →
+                </button>
+              ) : (
+                <button
+                  onClick={fecharTutorial}
+                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition hover:scale-105"
+                >
+                  Começar a estudar! 🚀
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
