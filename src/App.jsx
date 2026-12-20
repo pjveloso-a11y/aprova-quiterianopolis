@@ -1020,23 +1020,17 @@ export default function App() {
           </div>
         </div>
 
-        {/* Card 4 — Verde: Banca Organizadora */}
+        {/* Card 4 — Verde: 2ª Etapa (Prova de Títulos) */}
         <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-md flex flex-col items-center justify-between text-center gap-3 min-h-[180px]">
           <span className="inline-block bg-black/20 px-4 py-1 rounded-full shadow-sm text-sm font-bold uppercase tracking-wider text-emerald-100 underline underline-offset-4">
-  Banca Organizadora
-</span>
+            2ª Etapa • Títulos
+          </span>
           <p className="text-2xl sm:text-3xl font-extrabold leading-tight">
-            Univ. Patativa do Assaré (UPA)
+            22 e 23/03/2027
           </p>
-          <a
-            href="https://candidato.selecoesupa.com/login"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-white/20 hover:bg-white/30 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition hover:scale-105"
-          >
-            <span>Acessar portal oficial</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
+          <span className="inline-block bg-white/20 backdrop-blur-sm text-white font-bold text-sm px-5 py-2.5 rounded-xl">
+            Nível Superior • Máx. 4,00 pts
+          </span>
         </div>
       </div>
 
