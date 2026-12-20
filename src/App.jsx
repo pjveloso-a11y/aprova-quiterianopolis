@@ -922,7 +922,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full bg-slate-50 text-slate-800 font-sans flex flex-col">
-      <header className="sticky top-0 z-40 w-full bg-gradient-to-r from-indigo-800 via-blue-700 to-teal-600 text-white shadow-md">
+      <header className="sticky top-0 z-40 w-full bg-gradient-to-r bg-[#173B75] text-white shadow-md">
         <div className="w-full px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0 shrink-0">
             <img
@@ -981,7 +981,7 @@ export default function App() {
               href="https://universidadepatativa.com.br/site/concurso-publico-prefeitura-municipal-de-quiterianopolis-ce-edital-001-2026/"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs shadow whitespace-nowrap transition hover:scale-105"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F4B942] hover:bg-[#e5aa35] text-slate-900 font-extrabold text-xs shadow whitespace-nowrap transition hover:scale-105"
             >
               <span>Inscrever-se</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -1107,7 +1107,7 @@ export default function App() {
         <a
           href="/edital-001-2026.pdf"
           download
-          className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm sm:text-base px-6 py-3 rounded-xl shadow transition hover:scale-105 shrink-0"
+          className="inline-flex items-center justify-center gap-2 bg-[#F4B942] hover:bg-[#e5aa35] text-slate-900 font-extrabold text-sm sm:text-base px-6 py-3 rounded-xl shadow transition hover:scale-105 shrink-0"
         >
           <span>📄 Baixar Edital em PDF</span>
         </a>
@@ -1159,7 +1159,7 @@ export default function App() {
             )}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-lg shadow-sm transition hover:scale-105 shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#0D9970] hover:bg-[#0b8560] text-white font-bold text-xs px-4 py-2 rounded-lg shadow-sm transition hover:scale-105 shrink-0"
           >
             <span>📲 Compartilhar</span>
           </a>
@@ -1869,7 +1869,7 @@ export default function App() {
         </div>
       </section>
       
-      <footer className="w-full bg-gradient-to-r from-indigo-800 via-blue-700 to-teal-600 text-white mt-auto">
+      <footer className="w-full bg-gradient-to-r bg-[#173B75] text-white mt-auto">
         <div className="w-full px-4 sm:px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
           <span>
             <strong className="text-amber-300">Aprova Quiterianópolis</strong> • Edital nº 001/2026 - Retificado (Aditivo nº 01/2026)
@@ -1957,7 +1957,7 @@ export default function App() {
               ) : (
                 <button
                   onClick={fecharTutorial}
-                  className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition hover:scale-105"
+                  className="px-6 py-2.5 rounded-xl bg-[#0D9970] hover:bg-[#0b8560] text-white font-bold text-sm shadow-md transition hover:scale-105"
                 >
                   Começar a estudar! 🚀
                 </button>
