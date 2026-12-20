@@ -1090,6 +1090,29 @@ export default function App() {
           </div>
         </div>
       </div>
+
+      {/* ================= BOTÃO COMPARTILHAR NO WHATSAPP ================= */}
+      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 shadow-sm mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="text-center sm:text-left">
+          <h3 className="text-sm sm:text-base font-extrabold text-emerald-900">
+            Conhece alguém que vai fazer o concurso?
+          </h3>
+          <p className="text-xs sm:text-sm text-emerald-700 mt-0.5">
+            Compartilhe o Aprova Quiterianópolis nos seus grupos de estudo!
+          </p>
+        </div>
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(
+            'Olha esse site gratuito para estudar para o Concurso de Quiterianópolis (Edital 001/2026): ' +
+              window.location.href
+          )}`}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm px-6 py-3 rounded-xl shadow transition hover:scale-105 shrink-0"
+        >
+          <span>📲 Compartilhar no WhatsApp</span>
+        </a>
+      </div>
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
               <div className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 <div className="px-5 py-4 bg-gradient-to-r from-indigo-700 to-blue-600 text-white flex items-center gap-2">
