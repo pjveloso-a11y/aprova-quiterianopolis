@@ -1515,6 +1515,12 @@ export default function App() {
                     desc: 'Prova e gabarito oficial — PSS nº 30/2022 (Paraná).',
                     arquivo: '/apostilas/prova-professor-pedagogo-pr-2022.pdf',
                     gabarito: '/apostilas/gabarito-professor-pedagogo-pr-2022.pdf'
+                  },
+                  {
+                    titulo: 'PEB II • Língua Portuguesa (SP 2025)',
+                    desc: 'Prova e gabarito — PS 03/2025 (Cerquilho/SP • AvançaSP).',
+                    arquivo: '/apostilas/prova-peb-ii-lingua-portuguesa-cerquilho-2025.pdf',
+                    gabarito: '/apostilas/gabarito-peb-ii-lingua-portuguesa-cerquilho-2025.pdf'
                   }
                 ].map((apostila) => (
                   <div
