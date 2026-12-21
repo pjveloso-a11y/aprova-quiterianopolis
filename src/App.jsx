@@ -1521,6 +1521,12 @@ export default function App() {
                     desc: 'Prova e gabarito — PS 03/2025 (Cerquilho/SP • AvançaSP).',
                     arquivo: '/apostilas/prova-peb-ii-lingua-portuguesa-cerquilho-2025.pdf',
                     gabarito: '/apostilas/gabarito-peb-ii-lingua-portuguesa-cerquilho-2025.pdf'
+                  },
+                  {
+                    titulo: 'PEB II • Matemática (SP 2025)',
+                    desc: 'Prova e gabarito — PS 03/2025 (Cerquilho/SP • AvançaSP).',
+                    arquivo: '/apostilas/prova-peb-ii-matematica-cerquilho-2025.pdf',
+                    gabarito: '/apostilas/gabarito-peb-ii-matematica-cerquilho-2025.pdf'
                   }
                 ].map((apostila) => (
                   <div
