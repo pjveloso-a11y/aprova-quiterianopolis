@@ -1509,7 +1509,17 @@ export default function App() {
                   titulo: 'Questões de Português',
                   desc: 'Caderno de questões de concurso (953 KB).',
                   arquivo: '/apostilas/portugues.pdf'
-                }
+                },
+                {
+                    titulo: 'Prova • Professor Pedagogo',
+                    desc: 'PSS nº 30/2022 — Governo do Estado do Paraná.',
+                    arquivo: '/apostilas/prova-professor-pedagogo-pr-2022.pdf'
+                  },
+                  {
+                    titulo: 'Gabarito • Professor Pedagogo',
+                    desc: 'Gabarito oficial do PSS nº 30/2022 (Paraná).',
+                    arquivo: '/apostilas/gabarito-professor-pedagogo-pr-2022.pdf'
+                  }
               ].map((apostila) => (
                 <a
                   key={apostila.titulo}
