@@ -1495,51 +1495,70 @@ export default function App() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {[
-                {
-                  titulo: 'Aulão de Raciocínio Lógico',
-                  desc: 'Conteúdo e resoluções comentadas (1,2 MB).',
-                  arquivo: '/apostilas/raciocinio-logico.pdf'
-                },
-                {
-                  titulo: 'Matemática Básica',
-                  desc: 'Fundamentos essenciais para a prova (483 KB).',
-                  arquivo: '/apostilas/mtmbasica.pdf'
-                },
-                {
-                  titulo: 'Questões de Português',
-                  desc: 'Caderno de questões de concurso (953 KB).',
-                  arquivo: '/apostilas/portugues.pdf'
-                },
-                {
-                    titulo: 'Prova • Professor Pedagogo',
-                    desc: 'PSS nº 30/2022 — Governo do Estado do Paraná.',
-                    arquivo: '/apostilas/prova-professor-pedagogo-pr-2022.pdf'
+                {[
+                  {
+                    titulo: 'Aulão de Raciocínio Lógico',
+                    desc: 'Conteúdo e resoluções comentadas (1,2 MB).',
+                    arquivo: '/apostilas/raciocinio-logico.pdf'
                   },
                   {
-                    titulo: 'Gabarito • Professor Pedagogo',
-                    desc: 'Gabarito oficial do PSS nº 30/2022 (Paraná).',
-                    arquivo: '/apostilas/gabarito-professor-pedagogo-pr-2022.pdf'
+                    titulo: 'Matemática Básica',
+                    desc: 'Fundamentos essenciais para a prova (483 KB).',
+                    arquivo: '/apostilas/mtmbasica.pdf'
+                  },
+                  {
+                    titulo: 'Questões de Português',
+                    desc: 'Caderno de questões de concurso (953 KB).',
+                    arquivo: '/apostilas/portugues.pdf'
+                  },
+                  {
+                    titulo: 'Professor Pedagogo (PR 2022)',
+                    desc: 'Prova e gabarito oficial — PSS nº 30/2022 (Paraná).',
+                    arquivo: '/apostilas/prova-professor-pedagogo-pr-2022.pdf',
+                    gabarito: '/apostilas/gabarito-professor-pedagogo-pr-2022.pdf'
                   }
-              ].map((apostila) => (
-                <a
-                  key={apostila.titulo}
-                  href={apostila.arquivo}
-                  download
-                  className="bg-white/95 hover:bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition hover:-translate-y-0.5 flex flex-col justify-between gap-3"
-                >
-                  <div>
-                    <h4 className="font-bold text-slate-800 text-sm sm:text-base">
-                      {apostila.titulo}
-                    </h4>
-                    <p className="text-xs text-slate-500 mt-1">
-                      {apostila.desc}
-                    </p>
+                ].map((apostila) => (
+                  <div
+                    key={apostila.titulo}
+                    className="bg-white/95 hover:bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition hover:-translate-y-0.5 flex flex-col justify-between gap-3"
+                  >
+                    <div>
+                      <h4 className="font-bold text-slate-800 text-sm sm:text-base">
+                        {apostila.titulo}
+                      </h4>
+                      <p className="text-xs text-slate-500 mt-1">
+                        {apostila.desc}
+                      </p>
+                    </div>
+
+                    {apostila.gabarito ? (
+                      <div className="flex gap-2">
+                        <a
+                          href={apostila.arquivo}
+                          download
+                          className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-extrabold shadow-sm transition cursor-pointer"
+                        >
+                          Baixar Prova
+                        </a>
+                        <a
+                          href={apostila.gabarito}
+                          download
+                          className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition cursor-pointer"
+                        >
+                          Gabarito
+                        </a>
+                      </div>
+                    ) : (
+                      <a
+                        href={apostila.arquivo}
+                        download
+                        className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-extrabold shadow-sm transition cursor-pointer"
+                      >
+                        Baixar PDF
+                      </a>
+                    )}
                   </div>
-                  <span className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-extrabold shadow-sm transition">
-                    Baixar PDF
-                  </span>
-                </a>
-              ))}
+                ))}
             </div>
           </div>
             
