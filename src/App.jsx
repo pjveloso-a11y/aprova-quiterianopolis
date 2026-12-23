@@ -1527,6 +1527,12 @@ export default function App() {
                     desc: 'Prova e gabarito — PS 03/2025 (Cerquilho/SP • AvançaSP).',
                     arquivo: '/apostilas/prova-peb-ii-matematica-cerquilho-2025.pdf',
                     gabarito: '/apostilas/gabarito-peb-ii-matematica-cerquilho-2025.pdf'
+                  },
+                  {
+                    titulo: 'Odontólogo • TAE (IFCE 2026)',
+                    desc: 'Prova 02 (Nível Superior) e gabarito — Edital nº 02/2026.',
+                    arquivo: '/apostilas/prova-odontologo-ifce-2026.pdf',
+                    gabarito: '/apostilas/gabarito-odontologo-ifce-2026.pdf'
                   }
                 ].map((apostila) => (
                   <div
