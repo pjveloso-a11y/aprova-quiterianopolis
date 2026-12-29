@@ -1533,6 +1533,11 @@ export default function App() {
                     desc: 'Prova 02 (Nível Superior) e gabarito — Edital nº 02/2026.',
                     arquivo: '/apostilas/prova-odontologo-ifce-2026.pdf',
                     gabarito: '/apostilas/gabarito-odontologo-ifce-2026.pdf'
+                  },
+                  {
+                    titulo: 'Caderno de Questões • Banca UPA',
+                    desc: 'Material completo com gabarito incluído no próprio PDF.',
+                    arquivo: '/apostilas/caderno-questoes-upa.pdf'
                   }
                 ].map((apostila) => (
                   <div
