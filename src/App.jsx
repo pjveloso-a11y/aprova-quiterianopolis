@@ -923,12 +923,12 @@ export default function App() {
   return (
     <div className="min-h-screen w-full bg-slate-50 text-slate-800 font-sans flex flex-col">
       <header className="sticky top-0 z-40 w-full bg-gradient-to-r bg-[#173B75] text-white shadow-md">
-        <div className="w-full px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-6 lg:px-10 h-24 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0 shrink-0">
             <img
               src="/logo.png"
               alt="Logo Aprova Quiterianópolis"
-              className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
+              className="w-20 h-20 sm:w-24 sm:h-24 object-contain shrink-0"
             />
             <div className="leading-tight">
               <h1
